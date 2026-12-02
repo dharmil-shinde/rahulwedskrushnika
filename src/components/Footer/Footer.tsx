@@ -3,7 +3,6 @@ import Image from "next/image";
 import { blessing, couple, weddingDate } from "@/data/wedding";
 import { formatDate } from "@/lib/dates";
 import { menuNav, sectionHref } from "@/lib/nav";
-import { TrishulIcon } from "@/components/icons";
 
 export default function Footer() {
   return (
@@ -16,8 +15,14 @@ export default function Footer() {
         className="pointer-events-none absolute -top-6 left-1/2 w-72 -translate-x-1/2 opacity-30"
       />
       <div className="relative">
-        <TrishulIcon className="mx-auto h-9 w-9 text-gold" />
-        <p className="mt-2 font-script text-5xl leading-tight text-ivory">
+        <Image
+          src="/assets/decorations/trishul-head.png"
+          alt=""
+          width={276}
+          height={440}
+          className="mx-auto h-auto w-11 drop-shadow-[0_0_10px_rgba(240,212,154,0.45)]"
+        />
+        <p className="mt-2 whitespace-nowrap font-script text-[clamp(2.3rem,10.5vw,3rem)] leading-tight text-ivory">
           {couple.groom} <span className="text-gold-light">&amp;</span> {couple.bride}
         </p>
         <p className="mt-1 font-serif text-xl text-gold-light">{formatDate(weddingDate)}</p>

@@ -9,6 +9,7 @@ import { coupleNames } from "@/data/wedding";
 import { formatDate } from "@/lib/dates";
 import { directionsUrl } from "@/lib/maps";
 import DatePill from "@/components/DatePill";
+import DownloadButton from "@/components/DownloadButton";
 import EmptyState from "@/components/EmptyState";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -80,6 +81,25 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         </div>
       </section>
 
+      {/* Illustrated poster, when the event has one */}
+      {event.illustration && (
+        <section aria-label={`${event.title} illustration`} className="px-4 pb-8">
+          <Reveal>
+            <figure className="gold-frame overflow-hidden rounded-[28px] bg-ivory-light p-2">
+              <Image
+                src={event.illustration.src}
+                alt={event.illustration.alt}
+                width={event.illustration.width}
+                height={event.illustration.height}
+                sizes="(max-width: 600px) 100vw, 600px"
+                preload
+                className="h-auto w-full rounded-[22px]"
+              />
+            </figure>
+          </Reveal>
+        </section>
+      )}
+
       {/* Details */}
       <section aria-label="Event details" className="px-4">
         <Reveal>
@@ -126,6 +146,38 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </div>
         </Reveal>
       </section>
+
+      {/* Invitation card with download */}
+      {event.invitation && (
+        <section aria-label={`${event.title} invitation`} className="px-4 pt-12">
+          <Reveal>
+            <SectionHeading title="Invitation" subtitle="With love, from our families" />
+          </Reveal>
+          <Reveal className="mt-5">
+            <a
+              href={event.invitation.image.src}
+              target="_blank"
+              rel="noopener"
+              className="gold-frame block overflow-hidden rounded-[28px] bg-ivory-light p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              aria-label="Open the invitation full size"
+            >
+              <Image
+                src={event.invitation.image.src}
+                alt={event.invitation.image.alt}
+                width={event.invitation.image.width}
+                height={event.invitation.image.height}
+                sizes="(max-width: 600px) 100vw, 600px"
+                className="h-auto w-full rounded-[22px]"
+              />
+            </a>
+            <DownloadButton
+              href={event.invitation.image.src}
+              fileName={event.invitation.fileName}
+              className="mt-4"
+            />
+          </Reveal>
+        </section>
+      )}
 
       {/* Photos */}
       <section aria-label={`${event.title} photos`} className="px-4 pt-12">

@@ -22,7 +22,7 @@ export default function GallerySection() {
       <div
         role="tablist"
         aria-label="Choose an event"
-        className="-mx-2 mt-6 flex snap-x gap-2 overflow-x-auto px-2 pb-1 [scrollbar-width:none]"
+        className="mt-6 flex snap-x gap-2 overflow-x-auto pb-1 [scrollbar-width:none]"
       >
         {events.map((e) => {
           const selected = e.slug === active;

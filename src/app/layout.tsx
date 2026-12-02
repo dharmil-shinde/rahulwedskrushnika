@@ -56,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <Providers>
-          <div className="relative mx-auto min-h-dvh w-full max-w-[600px] overflow-x-clip bg-ivory shadow-[0_0_60px_rgba(0,0,0,0.5)] botanical-bg">
+          <div className="relative mx-auto min-h-dvh w-full max-w-[600px] overflow-x-clip bg-ivory shadow-[0_0_60px_rgba(0,0,0,0.5)]">
             <Header />
             {children}
             <Footer />

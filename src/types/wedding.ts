@@ -22,6 +22,21 @@ export interface WeddingEvent {
   icon: EventIcon;
   /** Highlighted as the main event in the journey list. */
   featured?: boolean;
+  /** Artwork shown at the top of the event page (e.g. an illustrated poster). */
+  illustration?: Photo;
+  /**
+   * Artwork for this event's card in "Our Wedding Journey".
+   * `fit: "contain"` for transparent cut-out art (shown whole on the card's warm backdrop),
+   * `fit: "cover"` for full-bleed posters (cropped to the card, focused on `position`).
+   * Without it, the card shows the event's gold icon as a placeholder.
+   */
+  cardArt?: Photo & { fit: "contain" | "cover"; position?: string };
+  /** Invitation card guests can view and download. */
+  invitation?: {
+    image: Photo;
+    /** File name used when the guest downloads it. */
+    fileName: string;
+  };
 }
 
 export interface Photo {
@@ -49,8 +64,4 @@ export interface StoryMilestone {
   /** Optional event this milestone links to. */
   eventSlug?: string;
   text: string;
-}
-
-export interface Venue extends EventLocation {
-  note?: string;
 }

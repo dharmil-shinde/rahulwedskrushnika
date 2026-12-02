@@ -20,12 +20,27 @@ export default function HeroSection() {
           className="scale-105 object-cover object-[82%_40%] blur-[1.5px] saturate-[1.08]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#f6c98d]/25 via-transparent to-transparent" />
+        {/*
+          Left: blossom branch with a brass bell and lantern, sitting softly in the
+          background (slightly faded and blurred) so Mahadev & Parvati, drawn after it,
+          stand out in front. It is cut along its top and left edges, so it sits flush.
+        */}
+        <Image
+          src="/assets/hero/blossom-lantern-left.png"
+          alt=""
+          width={487}
+          height={807}
+          preload
+          sizes="(max-width: 600px) 52vw, 312px"
+          className="pointer-events-none absolute left-0 top-0 h-auto w-[51.75%] select-none opacity-75 blur-[0.7px] saturate-[0.9]"
+        />
+        {/* Right: hanging wisteria branch, cut along its top and right edges, so keep it flush in the corner */}
         <Image
           src="/assets/decorations/garland-hanging.png"
           alt=""
           width={272}
           height={303}
-          className="absolute -right-[3%] top-[4%] w-[34%] opacity-95"
+          className="pointer-events-none absolute -right-[1%] -top-[1%] w-[34%] select-none opacity-95"
         />
         <Image
           src="/assets/divine/mahadev-parvati.png"
@@ -35,13 +50,19 @@ export default function HeroSection() {
           preload
           sizes="(max-width: 600px) 82vw, 490px"
           className="absolute bottom-[7%] left-[-3%] w-[82%] drop-shadow-[0_10px_18px_rgba(48,37,31,0.35)]"
+          // Soften the hard edge on the right of the saree, where the artwork was cropped.
+          style={{
+            maskImage: "linear-gradient(to left, transparent 0%, #000 7%)",
+            WebkitMaskImage: "linear-gradient(to left, transparent 0%, #000 7%)",
+          }}
         />
         <Image
           src="/assets/decorations/blossom-branch.png"
           alt=""
           width={213}
           height={160}
-          className="absolute -right-[5%] bottom-[9%] w-[36%] -scale-x-100"
+          // Unflipped, so the cut end of the stem runs off the right edge.
+          className="absolute -right-[10%] bottom-[9%] w-[36%]"
         />
         <Image
           src="/assets/hero/foreground-flowers.png"

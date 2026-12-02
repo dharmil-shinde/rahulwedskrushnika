@@ -1,22 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { m, useReducedMotion } from "motion/react";
 import { couple } from "@/data/wedding";
 import { playTempleBell } from "@/lib/templeBell";
-import { ArrowRightIcon, LotusIcon, TrishulIcon } from "@/components/icons";
+import { ArrowRightIcon, LotusIcon } from "@/components/icons";
 import { ENTERED_KEY } from "@/lib/session";
+import { useGateEntered } from "@/lib/useGateEntered";
 import FallingPetals from "./FallingPetals";
-
-const subscribeNever = () => () => {};
-function readEntered() {
-  try {
-    return sessionStorage.getItem(ENTERED_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
 
 type Phase = "closed" | "opening" | "leaving";
 
@@ -33,7 +25,9 @@ const Y = (v: number) => pct(v, 828);
 const DOOR_EASE = [0.65, 0, 0.35, 1] as const;
 
 export default function EntryGate() {
-  const alreadyEntered = useSyncExternalStore(subscribeNever, readEntered, () => false);
+  // <html data-entered> is set before paint by the inline script in layout.tsx when this
+  // session already went through the gate, and by finish() below.
+  const alreadyEntered = useGateEntered();
   const [phase, setPhase] = useState<Phase>("closed");
   const [finished, setFinished] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -73,18 +67,25 @@ export default function EntryGate() {
         if (phase === "leaving") finish();
       }}
     >
-      <div className="relative flex h-dvh w-full max-w-[600px] flex-col overflow-hidden bg-[radial-gradient(ellipse_at_50%_38%,#7a4a2a_0%,#4a2418_38%,#2a1a14_75%)]">
+      <div className="relative h-dvh w-full max-w-[600px] overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#c98a4c_0%,#8f532c_32%,#4f2819_66%,#2a1a14_100%)]">
         <BackgroundDecor />
 
-        {/* Scene */}
-        <div className="relative z-10 flex flex-1 items-end justify-center px-[2%] pt-[3dvh]">
+        {/*
+          Scene — like the reference design, the temple fills the screen: it is
+          anchored to the bottom, as tall as the screen allows, and may be up to
+          125% of the width so the outer pillars run off the edges.
+        */}
+        <div
+          className="absolute left-1/2 z-10 -translate-x-1/2"
+          style={{
+            bottom: "env(safe-area-inset-bottom, 0px)",
+            width: `min(125%, calc((100dvh - 16px - env(safe-area-inset-bottom, 0px)) * ${STAGE_RATIO.toFixed(4)}))`,
+            aspectRatio: "487 / 828",
+          }}
+        >
           <m.div
-            className="@container relative"
-            style={{
-              width: `min(100%, calc((100dvh - 190px) * ${STAGE_RATIO.toFixed(4)}))`,
-              aspectRatio: "487 / 828",
-              transformOrigin: "51% 45%",
-            }}
+            className="@container relative h-full w-full"
+            style={{ transformOrigin: "51% 45%" }}
             initial={false}
             animate={phase === "leaving" && !reduceMotion ? { scale: 2.4 } : { scale: 1 }}
             transition={{ duration: 1.4, ease: [0.55, 0, 0.3, 1] }}
@@ -160,26 +161,34 @@ export default function EntryGate() {
             {/* Inscription on the doors */}
             <m.div
               className="absolute flex flex-col items-center text-center"
-              style={{ left: X(117), width: X(264), top: Y(222) }}
+              style={{ left: X(117), width: X(264), top: Y(186) }}
               initial={false}
               animate={{ opacity: isOpen ? 0 : 1, y: isOpen ? -8 : 0 }}
               transition={{ duration: 0.5 }}
             >
-              <TrishulIcon className="w-[9cqw] text-gold-light drop-shadow-[0_0_4px_rgba(0,0,0,0.9)]" strokeWidth={2} />
+              <Image
+                src="/assets/decorations/trishul-head.png"
+                alt=""
+                width={276}
+                height={440}
+                loading="eager"
+                className="h-auto w-[13cqw] drop-shadow-[0_0_3px_rgba(20,8,4,0.95)] drop-shadow-[0_0_12px_rgba(255,205,130,0.55)]"
+              />
               <Image
                 src="/assets/decorations/om.png"
                 alt=""
                 width={96}
                 height={100}
-                className="mt-[1cqw] w-[15cqw] drop-shadow-[0_0_10px_rgba(255,200,120,0.55)]"
+                loading="eager"
+                className="mt-[1cqw] w-[19cqw] drop-shadow-[0_0_14px_rgba(255,200,120,0.7)]"
               />
               <p
                 lang="mr"
-                className="mt-[2.5cqw] font-deva text-[7cqw] leading-tight text-gold-light [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_10px_rgba(0,0,0,0.6)]"
+                className="mt-[2.5cqw] font-deva text-[8cqw] leading-tight text-gold-light [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_0_10px_rgba(0,0,0,0.6)]"
               >
                 || शुभ विवाह ||
               </p>
-              <p className="mt-[2cqw] font-serif text-[6cqw] font-medium leading-tight text-ivory drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)]">
+              <p className="mt-[2cqw] whitespace-nowrap font-serif text-[6.8cqw] font-medium leading-tight text-ivory drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)]">
                 {couple.groom} <span className="font-script text-gold-light">&amp;</span> {couple.bride}
               </p>
               <Image
@@ -187,7 +196,7 @@ export default function EntryGate() {
                 alt=""
                 width={288}
                 height={65}
-                className="mt-[1.5cqw] w-[34cqw] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+                className="mt-[1.5cqw] w-[38cqw] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
               />
             </m.div>
 
@@ -206,37 +215,58 @@ export default function EntryGate() {
             <Bell side="left" ringing={isOpen} />
             <Bell side="right" ringing={isOpen} />
 
-            {/* Steps */}
+            {/* Steps — run to the bottom of the screen; the call to action sits on them */}
             <Image
               src="/assets/entrance/temple-steps.png"
               alt=""
               width={522}
               height={192}
-              sizes="(max-width: 600px) 100vw, 600px"
+              sizes="(max-width: 600px) 125vw, 750px"
               className="pointer-events-none absolute max-w-none select-none"
               style={{ left: "-2.5%", top: Y(640), width: "105%", height: "auto" }}
             />
 
-            {/* Diyas */}
+            {/* Flower bushes framing the bottom corners of the steps */}
+            <Image
+              src="/assets/decorations/flowers.png"
+              alt=""
+              width={325}
+              height={159}
+              className="pointer-events-none absolute max-w-none select-none"
+              style={{ left: "-13%", top: Y(668), width: "44%", height: "auto" }}
+            />
+            <Image
+              src="/assets/decorations/flowers-rocks.png"
+              alt=""
+              width={337}
+              height={158}
+              className="pointer-events-none absolute max-w-none select-none"
+              style={{ right: "-13%", top: Y(672), width: "44%", height: "auto" }}
+            />
+
+            {/* Diyas on the threshold, plus a large lit diya at the bottom corner */}
             <Diya style={{ left: X(84), top: Y(588), width: X(70) }} src="/assets/decorations/diya-left.png" />
             <Diya style={{ left: X(333), top: Y(588), width: X(70) }} src="/assets/decorations/diya-right.png" />
+            <Diya style={{ left: X(392), top: Y(758), width: X(78) }} src="/assets/decorations/diya-large.png" />
           </m.div>
         </div>
 
-        {/* Call to action */}
+        {/* Call to action, sitting on the steps */}
         <m.div
-          className="relative z-20 flex h-[190px] shrink-0 flex-col items-center justify-start pt-3 text-center"
+          className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-b from-transparent via-[#2a160f]/45 via-40% to-[#2a160f]/70 pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] pt-10 text-center"
           initial={false}
           animate={{ opacity: isOpen ? 0 : 1, y: isOpen ? 12 : 0 }}
           transition={{ duration: 0.5 }}
         >
-          <LotusIcon className="h-9 w-9 text-gold" />
-          <p className="mt-1 font-serif text-2xl font-medium tracking-wide text-ivory">A Divine Union</p>
+          <LotusIcon className="h-9 w-9 text-gold drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" />
+          <p className="mt-0.5 font-serif text-2xl font-medium tracking-wide text-ivory [text-shadow:0_2px_6px_rgba(0,0,0,0.85)]">
+            A Divine Union
+          </p>
           <button
             type="button"
             onClick={open}
             disabled={isOpen}
-            className="group mt-4 inline-flex min-h-12 items-center gap-3 rounded-full bg-gradient-to-b from-maroon to-maroon-dark px-9 py-2.5 font-serif text-2xl text-ivory motion-safe:animate-glow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light active:scale-[0.97] transition-transform"
+            className="group mt-3 inline-flex min-h-12 items-center gap-3 rounded-full bg-gradient-to-b from-maroon to-maroon-dark px-9 py-2.5 font-serif text-2xl text-ivory motion-safe:animate-glow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light active:scale-[0.97] transition-transform"
           >
             Enter
             <ArrowRightIcon className="h-6 w-6 transition-transform group-hover:translate-x-1" />
@@ -254,9 +284,10 @@ function Bell({ side, ringing }: { side: "left" | "right"; ringing: boolean }) {
     <m.div
       className="pointer-events-none absolute"
       style={{
-        [side]: "2.5%",
-        top: Y(150),
-        width: "9.5%",
+        // Hangs just inside the pillar, under the garland (as in the reference design).
+        [side]: X(78),
+        top: Y(168),
+        width: "8.5%",
         transformOrigin: "50% 0%",
       }}
       initial={false}
@@ -288,36 +319,22 @@ function Diya({ src, style }: { src: string; style: React.CSSProperties }) {
 function BackgroundDecor() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div className="absolute inset-x-0 top-[8%] mx-auto h-[60%] w-[90%] rounded-full bg-[radial-gradient(circle,rgba(255,200,120,0.28),transparent_65%)]" />
+      <div className="absolute inset-x-0 top-[6%] mx-auto h-[70%] w-full rounded-full bg-[radial-gradient(circle,rgba(255,214,150,0.35),transparent_65%)]" />
+      {/* Garlands over the top corners, in front of the arch */}
       <Image
         src="/assets/decorations/leaf-branch.png"
         alt=""
         width={259}
         height={134}
-        className="absolute -left-[6%] -top-[1%] w-[46%] max-w-[260px] opacity-90"
+        className="absolute -left-[6%] -top-[1%] z-20 w-[42%] max-w-[250px]"
       />
       <Image
         src="/assets/decorations/garland-corner.png"
         alt=""
         width={297}
         height={302}
-        className="absolute -right-[4%] -top-[2%] w-[42%] max-w-[250px]"
+        className="absolute -right-[5%] -top-[2%] z-20 w-[38%] max-w-[230px]"
       />
-      <Image
-        src="/assets/decorations/flowers.png"
-        alt=""
-        width={325}
-        height={159}
-        className="absolute -left-[10%] bottom-[150px] z-20 w-[45%] max-w-[260px]"
-      />
-      <Image
-        src="/assets/decorations/flowers-rocks.png"
-        alt=""
-        width={337}
-        height={158}
-        className="absolute -right-[10%] bottom-[150px] z-20 w-[45%] max-w-[260px]"
-      />
-      <div className="absolute inset-x-0 bottom-0 h-[230px] bg-gradient-to-t from-[#1c110d] via-[#1c110d]/85 to-transparent" />
     </div>
   );
 }

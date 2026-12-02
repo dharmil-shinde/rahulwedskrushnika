@@ -1,62 +1,108 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import type { WeddingEvent } from "@/types/wedding";
 import { dateParts, eventDayEndMs, formatDate } from "@/lib/dates";
 import { useNowMinute } from "@/lib/useNow";
-import { CheckIcon, ChevronRightIcon, EventIconArt } from "@/components/icons";
+import DownloadButton from "@/components/DownloadButton";
+import { CheckIcon, EventIconArt } from "@/components/icons";
 
+/**
+ * One stop on the "Our Wedding Journey" timeline:
+ *   [ artwork in a temple-arch frame ] —— [ title, date, time, description ]
+ * The whole row links to the event page (stretched link); the invitation
+ * download button sits above that link as its own control.
+ */
 export default function EventCard({ event }: { event: WeddingEvent }) {
   const now = useNowMinute();
   const completed = now !== null && now > eventDayEndMs(event.date);
   const { day, suffix, month, year } = dateParts(event.date);
   const featured = event.featured;
+  const art = event.cardArt;
 
   return (
-    <Link
-      href={`/events/${event.slug}`}
-      className={`group flex min-h-[84px] items-center gap-4 rounded-2xl border px-4 py-3 transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
-        featured
-          ? "border-gold/70 bg-gradient-to-br from-maroon to-maroon-dark text-ivory shadow-[0_10px_22px_-10px_rgba(107,37,41,0.9)]"
-          : "border-gold/35 bg-gradient-to-br from-[#fffaf1] to-[#f6ead6] text-temple shadow-[0_8px_18px_-12px_rgba(48,37,31,0.45)]"
-      }`}
-    >
-      <span
-        className={`grid h-14 w-14 shrink-0 place-items-center rounded-full ${
-          featured ? "bg-white/10 text-gold-light" : "bg-gold/15 text-gold-dark"
+    <article className="group relative grid grid-cols-[42%_30px_1fr] items-center pb-7 has-[a:focus-visible]:rounded-2xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-gold">
+      {/* Artwork in an arch-shaped frame */}
+      <div
+        className={`relative aspect-[5/6] overflow-hidden rounded-b-[18px] rounded-t-[999px] p-[3px] ${
+          featured
+            ? "bg-gradient-to-b from-gold-light via-gold to-gold-dark"
+            : "bg-gradient-to-b from-gold-light/90 via-gold/70 to-gold-dark/70"
         }`}
       >
-        <EventIconArt icon={event.icon} className="h-11 w-11" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-2 font-serif text-[1.45rem] font-semibold leading-tight">
-          {event.title}
+        <div className="relative h-full w-full overflow-hidden rounded-b-[15px] rounded-t-[999px] bg-[radial-gradient(ellipse_at_50%_40%,#fffaf0_0%,#f7e6c8_55%,#ecd0a2_100%)]">
+          {art ? (
+            <Image
+              src={art.src}
+              alt={art.alt}
+              width={art.width}
+              height={art.height}
+              sizes="(max-width: 600px) 40vw, 240px"
+              className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${
+                art.fit === "cover" ? "object-cover" : "object-contain px-1 pb-1 pt-3"
+              }`}
+              style={art.position ? { objectPosition: art.position } : undefined}
+            />
+          ) : (
+            <div className="absolute inset-0 grid place-items-center pt-3 text-gold-dark" aria-hidden="true">
+              <EventIconArt icon={event.icon} className="h-[46%] w-[46%]" />
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Connector: short gold line linking the photo to the text */}
+      <div className="relative h-full self-stretch" aria-hidden="true">
+        <span className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-gold/40 via-gold to-gold/40" />
+      </div>
+
+      {/* Description */}
+      <div className="min-w-0 py-1">
+        {featured && (
+          <span className="mb-1 inline-block rounded-full bg-maroon px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold-light">
+            Main ceremony
+          </span>
+        )}
+        <h3 className="flex items-center gap-1.5 font-serif text-[1.35rem] font-semibold leading-tight text-maroon">
+          {/* Stretched link: its ::after covers the whole row */}
+          <Link
+            href={`/events/${event.slug}`}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            {event.title}
+          </Link>
           {completed && (
-            <span
-              className={`grid h-5 w-5 place-items-center rounded-full ${featured ? "bg-gold text-maroon" : "bg-maroon text-ivory"}`}
-              title="Completed"
-            >
-              <CheckIcon className="h-3.5 w-3.5" strokeWidth={2.6} />
+            <span className="grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full bg-maroon text-ivory" title="Completed">
+              <CheckIcon className="h-3 w-3" strokeWidth={2.8} />
               <span className="sr-only">(completed)</span>
             </span>
           )}
-        </span>
-        <span
-          className={`block text-[1.05rem] ${featured ? "text-ivory/85" : "text-temple/70"}`}
-          aria-label={formatDate(event.date)}
-        >
-          {day}
-          <sup className="text-[0.62em]">{suffix}</sup> {month} {year}
-        </span>
-        {event.time && (
-          <span className={`block text-[0.98rem] ${featured ? "text-gold-light" : "text-maroon/80"}`}>
-            {event.time}
+        </h3>
+        <p className="mt-0.5 text-[0.98rem] leading-snug text-temple/80">
+          <span className="sr-only">{formatDate(event.date)}</span>
+          <span aria-hidden="true">
+            {day}
+            <sup className="text-[0.62em]">{suffix}</sup> {month} {year}
           </span>
-        )}
-      </span>
-      <ChevronRightIcon
-        className={`h-6 w-6 shrink-0 transition-transform group-hover:translate-x-0.5 ${featured ? "text-gold-light" : "text-temple/50"}`}
-      />
-    </Link>
+        </p>
+        {event.time && <p className="text-[0.95rem] font-medium leading-snug text-gold-dark">{event.time}</p>}
+        <p className="mt-1.5 line-clamp-3 text-[0.92rem] italic leading-snug text-temple/70">{event.description}</p>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="text-sm font-semibold tracking-wide text-maroon underline decoration-gold/60 underline-offset-4 group-hover:decoration-maroon">
+            View details →
+          </span>
+          {event.invitation && (
+            <DownloadButton
+              compact
+              href={event.invitation.image.src}
+              fileName={event.invitation.fileName}
+              label={`Download ${event.title} invitation`}
+              className="relative z-10 !h-9 !w-9"
+            />
+          )}
+        </div>
+      </div>
+    </article>
   );
 }

@@ -1,4 +1,20 @@
-import type { StoryMilestone } from "@/types/wedding";
+import type { Photo, StoryMilestone } from "@/types/wedding";
+
+/** Watercolour R K emblem shown above the Our Story heading. */
+export const storyEmblem: Photo = {
+  src: "/assets/story/rk-emblem.png",
+  alt: "R K monogram in watercolour with Mahadev's trishul, damru, rudraksha and a Shivling",
+  width: 900,
+  height: 1043,
+};
+
+/** Sketch portrait of the couple, with a Marathi love quote. */
+export const storyPortrait: Photo = {
+  src: "/assets/story/couple-sketch.jpg",
+  alt: "Sketch portrait of Rahul and Krushnika smiling together, with the Marathi words: “I love her the same every day, just as this heart beats only for her.”",
+  width: 920,
+  height: 1140,
+};
 
 /** Our Story content. Replace with the couple's own words. */
 export const storyIntro = [

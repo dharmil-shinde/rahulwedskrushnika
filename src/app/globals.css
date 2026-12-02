@@ -90,6 +90,14 @@
   }
 }
 
+/*
+ * Returning visitors in the same session skip the gate without a flash.
+ * Deliberately outside any @layer so it beats the gate's `flex` utility class.
+ */
+html[data-entered] [data-entry-gate] {
+  display: none;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -108,10 +116,6 @@
     overflow: hidden;
   }
 
-  /* Returning visitors in the same session skip the gate without a flash. */
-  html[data-entered] [data-entry-gate] {
-    display: none;
-  }
 
   /* Slim, themed page scrollbar: antique-gold thumb on a temple-brown track. */
   html {
@@ -200,11 +204,4 @@
     }
   }
 
-  .botanical-bg {
-    background-color: var(--color-ivory);
-    background-image:
-      radial-gradient(circle at 0% 0%, rgb(113 134 106 / 0.1), transparent 45%),
-      radial-gradient(circle at 100% 30%, rgb(214 168 95 / 0.14), transparent 40%),
-      radial-gradient(circle at 0% 80%, rgb(214 168 95 / 0.12), transparent 40%);
-  }
 }
