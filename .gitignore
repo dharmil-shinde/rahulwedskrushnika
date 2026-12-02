@@ -43,3 +43,6 @@ next-env.d.ts
 # project plan
 plan.md
 /design
+
+# local browser test output
+.playwright-mcp/

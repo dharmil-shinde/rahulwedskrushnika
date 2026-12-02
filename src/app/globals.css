@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette (plan.md §2.2) */
+  --color-maroon: #6b2529;
+  --color-maroon-dark: #4a161a;
+  --color-gold: #d6a85f;
+  --color-gold-light: #f0d49a;
+  --color-gold-dark: #8f6527;
+  --color-ivory: #f5e9d5;
+  --color-ivory-light: #fbf5ea;
+  --color-sage: #71866a;
+  --color-temple: #30251f;
+
+  --font-script: var(--font-great-vibes), "Brush Script MT", cursive;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-deva: var(--font-tiro-marathi), var(--font-cormorant), serif;
+
+  --animate-glow: glow 2.6s ease-in-out infinite;
+  --animate-sway: sway 3.2s ease-in-out infinite;
+  --animate-flicker: flicker 1.8s ease-in-out infinite;
+  --animate-drift: drift 9s linear infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgb(214 168 95 / 0.9),
+      0 0 12px 2px rgb(214 168 95 / 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgb(240 212 154 / 1),
+      0 0 26px 8px rgb(214 168 95 / 0.6);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(0.97);
+  }
+}
+
+/* Gold highlight sweeping across maroon text, then a pause. */
+@keyframes shine {
+  0% {
+    background-position: 120% 50%;
+  }
+  55%,
+  100% {
+    background-position: -20% 50%;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-40px, 520px, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-temple);
+    color: var(--color-temple);
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+  }
+
+  /* Lock scrolling while the temple gate is showing (first visit in this session). */
+  html:not([data-entered]) body {
+    overflow: hidden;
+  }
+
+  /* Returning visitors in the same session skip the gate without a flash. */
+  html[data-entered] [data-entry-gate] {
+    display: none;
+  }
+
+  /* Slim, themed page scrollbar: antique-gold thumb on a temple-brown track. */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold) var(--color-temple);
+  }
+
+  /* Safari / older WebKit, which ignore the standard properties above. */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-temple);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold) 50%, var(--color-gold-dark));
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-light);
+  }
+
+  section[id] {
+    scroll-margin-top: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Thin antique-gold frame used on cards. */
+  .gold-frame {
+    border: 1px solid rgb(214 168 95 / 0.55);
+    box-shadow:
+      inset 0 0 0 4px var(--color-ivory-light),
+      inset 0 0 0 5px rgb(214 168 95 / 0.35),
+      0 10px 30px -12px rgb(48 37 31 / 0.25);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(180deg, #fbe7b5 0%, #d6a85f 55%, #a77a35 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Shiny maroon script text with a moving gold glint (hero names). */
+  .text-shine {
+    display: inline-block;
+    /* Room for script swashes that extend past the line box, so they stay painted. */
+    padding: 0.12em 0.18em;
+    margin: -0.12em -0.18em;
+    background-image: linear-gradient(
+      100deg,
+      #5a1d21 0%,
+      #7a2a2f 30%,
+      #6b2529 38%,
+      #d6a85f 45%,
+      #fff1c9 50%,
+      #d6a85f 55%,
+      #6b2529 62%,
+      #7a2a2f 70%,
+      #5a1d21 100%
+    );
+    background-size: 300% 100%;
+    background-position: 120% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 1.5px rgb(107 37 41 / 0.25)) drop-shadow(0 0 10px rgb(214 168 95 / 0.25));
+    animation: shine 4.5s ease-in-out 2.4s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-shine {
+      animation: none;
+      background-position: 50% 50%;
+    }
+  }
+
+  .botanical-bg {
+    background-color: var(--color-ivory);
+    background-image:
+      radial-gradient(circle at 0% 0%, rgb(113 134 106 / 0.1), transparent 45%),
+      radial-gradient(circle at 100% 30%, rgb(214 168 95 / 0.14), transparent 40%),
+      radial-gradient(circle at 0% 80%, rgb(214 168 95 / 0.12), transparent 40%);
+  }
+}
