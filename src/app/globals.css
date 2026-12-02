@@ -20,6 +20,9 @@
   --animate-sway: sway 3.2s ease-in-out infinite;
   --animate-flicker: flicker 1.8s ease-in-out infinite;
   --animate-drift: drift 9s linear infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out 2.4s infinite;
+  --animate-halo: halo 5s ease-in-out 3s infinite;
 }
 
 @keyframes glow {
@@ -73,6 +76,39 @@
   }
 }
 
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* The halo's inner layer brightens and dims slowly. */
+@keyframes halo {
+  0%,
+  100% {
+    box-shadow: 0 0 40px 10px rgba(255, 214, 150, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 70px 24px rgba(255, 214, 150, 0.4);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+}
+
 @keyframes drift {
   0% {
     transform: translate3d(0, -10%, 0) rotate(0deg);
@@ -96,6 +132,13 @@
  */
 html[data-entered] [data-entry-gate] {
   display: none;
+}
+
+/* Wide screens: fade the cut left/right ends of the temple steps into the backdrop. */
+@media (width >= 64rem) {
+  .steps-fade {
+    mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
 }
 
 @layer base {
@@ -144,6 +187,13 @@ html[data-entered] [data-entry-gate] {
 
   section[id] {
     scroll-margin-top: 16px;
+  }
+
+  /* Desktop: clear the floating top menu */
+  @media (width >= 64rem) {
+    section[id] {
+      scroll-margin-top: 88px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

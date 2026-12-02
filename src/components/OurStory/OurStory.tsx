@@ -24,6 +24,8 @@ export default function OurStory() {
         height={142}
         className="pointer-events-none absolute -right-8 bottom-6 w-32 opacity-50"
       />
+      <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div>
       <Reveal className="relative mx-auto w-[62%] max-w-[300px]">
         <div
           aria-hidden="true"
@@ -46,9 +48,10 @@ export default function OurStory() {
           ))}
         </div>
       </Reveal>
+      </div>
 
       {/* Sketch portrait, framed like a keepsake photo */}
-      <Reveal className="mx-auto mt-9 w-[88%] max-w-[420px]">
+      <Reveal className="mx-auto mt-9 w-[88%] max-w-[420px] lg:mt-0">
         <figure className="-rotate-[1.5deg] rounded-[18px] border border-gold/60 bg-white p-2.5 pb-3 shadow-[0_18px_36px_-18px_rgba(48,37,31,0.55)]">
           <Image
             src={storyPortrait.src}
@@ -61,8 +64,9 @@ export default function OurStory() {
           <figcaption className="mt-2 text-center font-script text-3xl text-maroon">Forever us</figcaption>
         </figure>
       </Reveal>
+      </div>
 
-      <ol className="relative mx-auto mt-10 max-w-md">
+      <ol className="relative mx-auto mt-10 max-w-md lg:mt-16 lg:max-w-2xl">
         <span
           className="absolute bottom-6 left-[22px] top-6 w-px bg-gradient-to-b from-gold/0 via-gold to-gold/0"
           aria-hidden="true"

@@ -35,7 +35,7 @@ export default function VenueSection() {
         <SectionHeading title="Venue" subtitle="We would be honoured by your presence" />
       </Reveal>
 
-      <div className="mt-10 flex flex-col gap-14">
+      <div className="mt-10 flex flex-col gap-14 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
         {venues.length === 0 && (
           <Reveal>
             <EmptyState title="Venue details coming soon" text="The address and map will be shared here shortly." />

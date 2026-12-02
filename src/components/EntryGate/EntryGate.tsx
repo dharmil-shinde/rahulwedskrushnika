@@ -9,6 +9,7 @@ import { ArrowRightIcon, LotusIcon } from "@/components/icons";
 import { ENTERED_KEY } from "@/lib/session";
 import { useGateEntered } from "@/lib/useGateEntered";
 import FallingPetals from "./FallingPetals";
+import DesktopGateDecor from "./DesktopGateDecor";
 
 type Phase = "closed" | "opening" | "leaving";
 
@@ -67,8 +68,9 @@ export default function EntryGate() {
         if (phase === "leaving") finish();
       }}
     >
-      <div className="relative h-dvh w-full max-w-[600px] overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#c98a4c_0%,#8f532c_32%,#4f2819_66%,#2a1a14_100%)]">
+      <div className="relative h-dvh w-full overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#c98a4c_0%,#8f532c_32%,#4f2819_66%,#2a1a14_100%)]">
         <BackgroundDecor />
+        <DesktopGateDecor ringing={isOpen} />
 
         {/*
           Scene — like the reference design, the temple fills the screen: it is
@@ -222,7 +224,7 @@ export default function EntryGate() {
               width={522}
               height={192}
               sizes="(max-width: 600px) 125vw, 750px"
-              className="pointer-events-none absolute max-w-none select-none"
+              className="steps-fade pointer-events-none absolute max-w-none select-none"
               style={{ left: "-2.5%", top: Y(640), width: "105%", height: "auto" }}
             />
 
@@ -319,21 +321,23 @@ function Diya({ src, style }: { src: string; style: React.CSSProperties }) {
 function BackgroundDecor() {
   return (
     <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-      <div className="absolute inset-x-0 top-[6%] mx-auto h-[70%] w-full rounded-full bg-[radial-gradient(circle,rgba(255,214,150,0.35),transparent_65%)]" />
+      {/* Wide screens: warm light behind the temple fading to dark at the edges */}
+      <div className="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_50%_42%,rgba(214,150,84,0.55)_0%,rgba(110,58,34,0.7)_40%,rgba(36,21,15,0.96)_100%)] lg:block" />
+      <div className="absolute inset-x-0 top-[6%] mx-auto h-[70%] w-full bg-[radial-gradient(closest-side,rgba(255,214,150,0.35),transparent)]" />
       {/* Garlands over the top corners, in front of the arch */}
       <Image
         src="/assets/decorations/leaf-branch.png"
         alt=""
         width={259}
         height={134}
-        className="absolute -left-[6%] -top-[1%] z-20 w-[42%] max-w-[250px]"
+        className="absolute -left-[6%] -top-[1%] z-20 w-[42%] max-w-[250px] lg:hidden"
       />
       <Image
         src="/assets/decorations/garland-corner.png"
         alt=""
         width={297}
         height={302}
-        className="absolute -right-[5%] -top-[2%] z-20 w-[38%] max-w-[230px]"
+        className="absolute -right-[5%] -top-[2%] z-20 w-[38%] max-w-[230px] lg:hidden"
       />
     </div>
   );

@@ -37,9 +37,38 @@ export default function MobileNavigation() {
   }, [onHome]);
 
   return (
+    <>
+    {/* Desktop: floating top menu */}
     <nav
       aria-label="Sections"
-      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[600px] -translate-x-1/2 rounded-t-[22px] border-t border-gold/40 bg-ivory-light/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_-10px_rgba(48,37,31,0.35)] backdrop-blur"
+      className="fixed right-6 top-5 z-40 hidden rounded-full border border-gold/50 bg-ivory-light/85 p-1.5 shadow-[0_10px_30px_-12px_rgba(48,37,31,0.45)] backdrop-blur-md lg:block"
+    >
+      <ul className="flex items-center gap-1">
+        {bottomNav.map(({ id, label }) => {
+          const isActive = onHome && active === id;
+          return (
+            <li key={id}>
+              <Link
+                href={sectionHref(id)}
+                aria-current={isActive ? "location" : undefined}
+                className={`block rounded-full px-5 py-2 font-serif text-[1.05rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-gold ${
+                  isActive
+                    ? "bg-gradient-to-b from-maroon to-maroon-dark text-ivory shadow-md"
+                    : "text-temple/80 hover:bg-gold/15 hover:text-maroon"
+                }`}
+              >
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    {/* Phones and tablets: bottom bar */}
+    <nav
+      aria-label="Sections"
+      className="fixed bottom-0 left-1/2 z-40 w-full max-w-[600px] -translate-x-1/2 rounded-t-[22px] border-t border-gold/40 bg-ivory-light/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_24px_-10px_rgba(48,37,31,0.35)] backdrop-blur lg:hidden"
     >
       <ul className="grid grid-cols-5 gap-1">
         {bottomNav.map(({ id, label, icon: Icon }) => {
@@ -63,5 +92,6 @@ export default function MobileNavigation() {
         })}
       </ul>
     </nav>
+    </>
   );
 }

@@ -9,7 +9,7 @@ import { couple } from "@/data/wedding";
  */
 export default function Header() {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center pt-3">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center pt-3 lg:justify-start lg:pl-8 lg:pt-5">
       <Link
         href="/#home"
         className="pointer-events-auto grid h-[78px] w-[78px] place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#7d2d32_0%,#6b2529_55%,#4a161a_100%)] shadow-[0_6px_18px_-4px_rgba(48,37,31,0.6),inset_0_0_0_2px_#d6a85f,inset_0_0_0_4px_#4a161a,inset_0_0_0_5px_rgba(240,212,154,0.6)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"

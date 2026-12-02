@@ -48,7 +48,7 @@ export default function Lightbox({
       aria-label="Photo viewer"
       className="fixed inset-0 z-[80] flex justify-center bg-[#140c09]/95"
     >
-      <div className="relative flex h-dvh w-full max-w-[600px] flex-col">
+      <div className="relative flex h-dvh w-full max-w-[600px] flex-col lg:max-w-5xl">
         <div className="flex items-center justify-between px-3 py-3 text-ivory">
           <span className="px-2 font-serif text-lg tabular-nums">
             {index + 1} / {photos.length}
@@ -85,7 +85,7 @@ export default function Lightbox({
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="(max-width: 600px) 100vw, 600px"
+                sizes="(max-width: 1024px) 100vw, 1024px"
                 className="pointer-events-none object-contain"
               />
             </m.div>

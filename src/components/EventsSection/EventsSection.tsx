@@ -15,13 +15,13 @@ export default function EventsSection() {
             alt="Watercolour of Shri Kedarnath temple among misty snow-capped Himalayan peaks"
             width={1200}
             height={397}
-            sizes="(max-width: 600px) 96vw, 576px"
-            className="mx-auto h-auto w-full saturate-150"
+            sizes="(max-width: 640px) 96vw, 672px"
+            className="mx-auto h-auto w-full max-w-2xl saturate-150"
           />
           <h2 id="events-title" className="mt-1 text-center font-serif text-[1.9rem] font-semibold text-maroon">
             Our Wedding Journey
           </h2>
-          <ul className="mt-6">
+          <ul className="mt-6 lg:mt-10 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:px-4">
             {events.map((event) => (
               <li key={event.slug}>
                 <EventCard event={event} />

@@ -11,7 +11,7 @@ export default function PendingVenues() {
   const pending = events.filter((e) => !e.location && eventDayEndMs(e.date) > now);
   if (pending.length === 0) return null;
   return (
-    <p className="mx-auto max-w-xs text-center font-serif text-lg italic leading-snug text-temple/70">
+    <p className="mx-auto max-w-xs text-center lg:col-span-2 lg:max-w-none font-serif text-lg italic leading-snug text-temple/70">
       Venue for {pending.map((e) => e.title).join(" & ")} will be shared soon.
     </p>
   );

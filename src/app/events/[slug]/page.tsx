@@ -43,7 +43,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const next = events[index + 1];
 
   return (
-    <main className="pb-6">
+    <main className="mx-auto w-full max-w-[640px] pb-6 lg:max-w-3xl lg:pt-6">
       {/* Event banner */}
       <section className="relative overflow-hidden pb-8 pt-24 text-center">
         <Image

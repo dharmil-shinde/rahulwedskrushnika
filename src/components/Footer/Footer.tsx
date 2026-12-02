@@ -6,7 +6,7 @@ import { menuNav, sectionHref } from "@/lib/nav";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden rounded-t-[32px] bg-gradient-to-b from-maroon to-maroon-dark px-6 pb-28 pt-10 text-center text-ivory">
+    <footer className="relative overflow-hidden rounded-t-[32px] bg-gradient-to-b from-maroon to-maroon-dark px-6 pb-28 pt-10 lg:pb-14 lg:pt-14 text-center text-ivory">
       <Image
         src="/assets/decorations/garland-top.png"
         alt=""

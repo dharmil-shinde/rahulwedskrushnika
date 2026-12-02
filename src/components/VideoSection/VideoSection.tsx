@@ -10,7 +10,7 @@ export default function VideoSection() {
       <Reveal>
         <SectionHeading title="Videos" subtitle="Relive the celebrations" />
       </Reveal>
-      <div className="mt-6 flex flex-col gap-5">
+      <div className="mt-6 flex flex-col gap-5 lg:grid lg:grid-cols-2">
         {videos.length > 0 ? (
           videos.map((video) => (
             <Reveal key={video.id}>
