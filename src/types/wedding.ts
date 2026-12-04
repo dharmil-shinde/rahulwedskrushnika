@@ -4,7 +4,7 @@ export interface EventLocation {
   /** Venue or place name, e.g. "Shree Ganesh Lawns". */
   name: string;
   address?: string;
-  /** Text used for the Google Maps embed and directions link. Defaults to name + address. */
+  /** Text used for the Google Maps directions link. Defaults to name + address. */
   mapQuery?: string;
 }
 
@@ -31,6 +31,13 @@ export interface WeddingEvent {
    * Without it, the card shows the event's gold icon as a placeholder.
    */
   cardArt?: Photo & { fit: "contain" | "cover"; position?: string };
+  /**
+   * Transparent cut-out art for this event's card in the Venue section (falls back to `cardArt`).
+   * A featured event gets a Venue card even before its location is known.
+   */
+  venueArt?: Photo;
+  /** Leave this event's location out of the Venue section (it still shows on the event page). */
+  hideFromVenues?: boolean;
   /** Invitation card guests can view and download. */
   invitation?: {
     image: Photo;

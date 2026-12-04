@@ -103,27 +103,27 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       {/* Details */}
       <section aria-label="Event details" className="px-4">
         <Reveal>
-          <div className="gold-frame rounded-[28px] bg-ivory-light/85 px-5 py-6">
-            <p className="text-center text-lg leading-relaxed text-temple/85">{event.description}</p>
+          <div className="gold-frame rounded-[28px] bg-ivory-light/85 px-5 py-6 font-times font-bold">
+            <p className="text-center text-lg lg:text-xl leading-relaxed text-temple">{event.description}</p>
             <dl className="mt-5 space-y-3 border-t border-gold/30 pt-5">
               <div className="flex items-start gap-3">
                 <dt>
                   <ClockIcon className="mt-0.5 h-6 w-6 text-maroon" />
                   <span className="sr-only">Time</span>
                 </dt>
-                <dd className="text-lg text-temple">{event.time ?? "Time to be announced"}</dd>
+                <dd className="text-lg lg:text-xl text-temple">{event.time ?? "Time to be announced"}</dd>
               </div>
               <div className="flex items-start gap-3">
                 <dt>
                   <MapPinIcon className="mt-0.5 h-6 w-6 text-maroon" />
                   <span className="sr-only">Location</span>
                 </dt>
-                <dd className="text-lg text-temple">
+                <dd className="text-lg lg:text-xl text-temple">
                   {event.location ? (
                     <>
-                      <span className="block font-semibold">{event.location.name}</span>
+                      <span className="block">{event.location.name}</span>
                       {event.location.address && (
-                        <span className="block text-temple/75">{event.location.address}</span>
+                        <span className="block text-temple/85">{event.location.address}</span>
                       )}
                     </>
                   ) : (

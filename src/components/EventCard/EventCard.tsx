@@ -58,13 +58,13 @@ export default function EventCard({ event }: { event: WeddingEvent }) {
       </div>
 
       {/* Description */}
-      <div className="min-w-0 py-1">
+      <div className="min-w-0 py-1 font-times">
         {featured && (
-          <span className="mb-1 inline-block rounded-full bg-maroon px-2.5 py-0.5 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold-light">
+          <span className="mb-1 inline-block rounded-full bg-maroon px-2.5 py-0.5 text-[0.62rem] lg:text-[0.745rem] font-semibold uppercase tracking-[0.18em] text-gold-light">
             Main ceremony
           </span>
         )}
-        <h3 className="flex items-center gap-1.5 font-serif text-[1.35rem] font-semibold leading-tight text-maroon">
+        <h3 className="flex items-center gap-1.5 text-[1.3rem] lg:text-[1.425rem] font-bold leading-tight text-maroon">
           {/* Stretched link: its ::after covers the whole row */}
           <Link
             href={`/events/${event.slug}`}
@@ -79,17 +79,17 @@ export default function EventCard({ event }: { event: WeddingEvent }) {
             </span>
           )}
         </h3>
-        <p className="mt-0.5 text-[0.98rem] leading-snug text-temple/80">
+        <p className="mt-0.5 text-[0.98rem] lg:text-[1.105rem] font-bold leading-snug text-temple">
           <span className="sr-only">{formatDate(event.date)}</span>
           <span aria-hidden="true">
             {day}
             <sup className="text-[0.62em]">{suffix}</sup> {month} {year}
           </span>
         </p>
-        {event.time && <p className="text-[0.95rem] font-medium leading-snug text-gold-dark">{event.time}</p>}
-        <p className="mt-1.5 line-clamp-3 text-[0.92rem] italic leading-snug text-temple/70">{event.description}</p>
+        {event.time && <p className="text-[0.95rem] lg:text-[1.075rem] font-bold leading-snug text-gold-dark">{event.time}</p>}
+        <p className="mt-1.5 line-clamp-3 text-[0.92rem] lg:text-[1.045rem] font-bold leading-snug text-temple/90">{event.description}</p>
         <div className="mt-2 flex items-center gap-2">
-          <span className="text-sm font-semibold tracking-wide text-maroon underline decoration-gold/60 underline-offset-4 group-hover:decoration-maroon">
+          <span className="text-sm lg:text-base font-bold tracking-wide text-maroon underline decoration-gold/60 underline-offset-4 group-hover:decoration-maroon">
             View details →
           </span>
           {event.invitation && (

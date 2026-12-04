@@ -255,7 +255,7 @@ export default function EntryGate() {
 
         {/* Call to action, sitting on the steps */}
         <m.div
-          className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-b from-transparent via-[#2a160f]/45 via-40% to-[#2a160f]/70 pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] pt-10 text-center"
+          className="absolute inset-x-0 bottom-0 z-20 flex flex-col items-center bg-gradient-to-b from-transparent via-[#2a160f]/45 via-40% to-[#2a160f]/70 pb-[max(5rem,calc(env(safe-area-inset-bottom)+4.25rem))] pt-10 text-center"
           initial={false}
           animate={{ opacity: isOpen ? 0 : 1, y: isOpen ? 12 : 0 }}
           transition={{ duration: 0.5 }}

@@ -1,4 +1,13 @@
-import type { WeddingEvent } from "@/types/wedding";
+import type { EventLocation, WeddingEvent } from "@/types/wedding";
+
+/** Hall for both the Sakharpuda and the wedding. */
+const mewadHall: EventLocation = {
+  name: "Mewad Kesari Bhawan A/C Banquet Hall",
+  // Address as printed on the invitation card.
+  address: "7, Lal Bahadur Shastri Marg, Subhash Nagar, Bhandup (W), Mumbai 400078",
+  // Google Maps lists this hall as "Mewada Hall", Bhandup.
+  mapQuery: "Mewada Hall, Bhandup West, Mumbai 400078",
+};
 
 /**
  * All wedding events live here. Edit this file to update dates, times,
@@ -21,13 +30,7 @@ export const events: WeddingEvent[] = [
     date: "2026-12-12",
     time: "5:00 PM",
     startsAt: "2026-12-12T17:00:00+05:30",
-    location: {
-      name: "Mewad Kesari Bhawan A/C Banquet Hall",
-      // Address as printed on the invitation card.
-      address: "7, Lal Bahadur Shastri Marg, Subhash Nagar, Bhandup (W), Mumbai 400078",
-      // Google Maps lists this hall as "Mewada Hall", Bhandup.
-      mapQuery: "Mewada Hall, Bhandup West, Mumbai 400078",
-    },
+    location: mewadHall,
     description:
       "Our engagement ceremony, where the families exchange sugar and gifts and Rahul and Krushnika exchange rings.",
     icon: "rings",
@@ -64,6 +67,7 @@ export const events: WeddingEvent[] = [
       name: "Siddhivinayak Society",
       address: "Anandgad, near Sanjay Medical, Vikhroli Parkside, Mumbai",
     },
+    hideFromVenues: true,
     description:
       "A joyful evening of turmeric, music and laughter as family and friends bless the couple on the eve of the wedding.",
     icon: "haldi",
@@ -87,6 +91,7 @@ export const events: WeddingEvent[] = [
     date: "2027-02-25",
     time: "11:45 AM",
     startsAt: "2027-02-25T11:45:00+05:30",
+    location: mewadHall,
     description:
       "The sacred wedding ceremony. Rahul and Krushnika take their vows before the holy fire, in the presence of family and friends.",
     icon: "mandap",
@@ -103,6 +108,12 @@ export const events: WeddingEvent[] = [
       width: 1000,
       height: 1055,
       fit: "contain",
+    },
+    venueArt: {
+      src: "/assets/events/wedding/venue-mandap.png",
+      alt: "Illustration of the bride and groom exchanging marigold garlands under a golden mandap draped with red curtains and roses",
+      width: 1000,
+      height: 1018,
     },
   },
   {
