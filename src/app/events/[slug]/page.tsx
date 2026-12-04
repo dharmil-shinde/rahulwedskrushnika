@@ -53,7 +53,22 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         Event intro. Phones: medallion, then name and date, then the details card.
         Desktop: medallion on the left; name, date and details on the right.
       */}
-      <div className="relative pt-28 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:px-6 lg:pb-4 lg:pt-28">
+      <div className="relative isolate pb-36 pt-28 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:px-6 lg:pb-24 lg:pt-28">
+      {/*
+        Backdrop for the intro, full screen width: a carved arch with flowers in the corner
+        and watercolour mountains along the foot. Desktop shows it whole; on phones it is
+        cropped to the middle, so the mountains still sit under the details card.
+      */}
+      <div aria-hidden="true" className="absolute -top-20 bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 lg:-top-6">
+        <Image
+          src="/assets/events/event-background.jpg"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="object-cover object-bottom"
+        />
+      </div>
       <section aria-label={event.title} className="px-5 pb-8 text-center lg:pb-0">
           <Reveal>
             {/* Medallion: the event's artwork in a gold-ringed circle (gold icon if there is none) */}

@@ -94,7 +94,7 @@ export default function EventCard({ event }: { event: WeddingEvent }) {
         </p>
         {event.time && <p className="text-[0.95rem] lg:text-[1.075rem] font-bold leading-snug text-gold-dark">{event.time}</p>}
         <p
-          className={`mt-1.5 text-[0.92rem] lg:text-[1.045rem] font-bold leading-snug text-temple/90 ${
+          className={`mt-1.5 text-[0.92rem] lg:text-[1.045rem] font-bold leading-snug text-[#635c57] ${
             multiPlace ? "line-clamp-2" : "line-clamp-3"
           }`}
         >

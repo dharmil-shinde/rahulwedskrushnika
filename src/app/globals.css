@@ -25,7 +25,41 @@
   --animate-flicker: flicker 1.8s ease-in-out infinite;
   --animate-drift: drift 9s linear infinite;
   --animate-twinkle: twinkle 4s ease-in-out infinite;
+  /* Hero: standing Mahadev & Parvati */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-halo: halo 5s ease-in-out infinite;
+  --animate-rays: rays 90s linear infinite;
+  --animate-grass: grass-sway 4.6s ease-in-out infinite;
 }
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 
 /*
  * Numbers: digits only (0-9) in Times New Roman. Placed first in every font stack, it changes
@@ -284,4 +318,16 @@ html[data-entered] [data-entry-gate] {
     }
   }
 
+}
+
+
+/* Grass at the foot of the hero leans one way, then the other, pivoting at its roots. */
+@keyframes grass-sway {
+  0%,
+  100% {
+    transform: skewX(-7deg);
+  }
+  50% {
+    transform: skewX(7deg);
+  }
 }

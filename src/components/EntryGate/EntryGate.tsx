@@ -92,17 +92,27 @@ export default function EntryGate() {
             animate={phase === "leaving" && !reduceMotion ? { scale: 2.4 } : { scale: 1 }}
             transition={{ duration: 1.4, ease: [0.55, 0, 0.3, 1] }}
           >
-            {/* Himalayan view revealed behind the doors */}
+            {/*
+              Kedarnath view revealed behind the doors: the same landscape as the hero,
+              centred on the temple, so the zoom through the doorway lands on the same scene.
+              (Was /assets/entrance/entrance-background.png.)
+            */}
             <div
-              className="absolute overflow-hidden"
+              className="absolute overflow-hidden bg-gradient-to-b from-[#5fb6fd] to-[#69bdfe]"
               style={{ left: X(117), top: Y(160), width: X(264), height: Y(475) }}
             >
+              {/*
+                Zoomed out and set against the left edge, so more of the scene shows:
+                the landscape sits on the doorway's floor and the sky colour above
+                continues its own sky.
+              */}
               <Image
-                src="/assets/entrance/entrance-background.png"
+                src="/assets/hero/kedarnath-landscape.jpg"
                 alt=""
-                fill
-                sizes="(max-width: 600px) 60vw, 330px"
-                className="object-cover"
+                width={1774}
+                height={887}
+                sizes="100vw"
+                className="absolute bottom-0 left-0 h-[58%] w-auto max-w-none"
               />
               <m.div
                 className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(255,226,160,0.85)_0%,rgba(255,200,120,0.35)_40%,transparent_75%)]"
