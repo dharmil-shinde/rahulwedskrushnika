@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Phones with short screens (e.g. iPhone SE): the gate screen tightens its text. */
+@custom-variant short-phone (@media (max-height: 780px) and (width < 64rem));
+
 @theme {
   /* Brand palette (plan.md §2.2) */
   --color-maroon: #6b2529;
@@ -25,6 +28,8 @@
   --animate-flicker: flicker 1.8s ease-in-out infinite;
   --animate-drift: drift 9s linear infinite;
   --animate-twinkle: twinkle 4s ease-in-out infinite;
+  /* Gate: sweep of light across the Enter button */
+  --animate-shimmer: shimmer 3.6s ease-in-out infinite;
   /* Hero: standing Mahadev & Parvati */
   --animate-float: float 7s ease-in-out infinite;
   --animate-halo: halo 5s ease-in-out infinite;
@@ -144,6 +149,16 @@
   }
 }
 
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(360%) skewX(-18deg);
+  }
+}
+
 @keyframes twinkle {
   0%,
   100% {
@@ -179,13 +194,6 @@
  */
 html[data-entered] [data-entry-gate] {
   display: none;
-}
-
-/* Wide screens: fade the cut left/right ends of the temple steps into the backdrop. */
-@media (width >= 64rem) {
-  .steps-fade {
-    mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
-  }
 }
 
 @layer base {
@@ -330,4 +338,17 @@ html[data-entered] [data-entry-gate] {
   50% {
     transform: skewX(7deg);
   }
+}
+
+/* Metallic gold text (gate inscription and Enter button). */
+@utility gold-text {
+  background-image: linear-gradient(180deg, #fff3cf 0%, #f0d49a 38%, #d6a85f 62%, #f3dca6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gate Enter button: a plaque with pointed, jewel-like ends. */
+@utility plaque {
+  clip-path: polygon(0 50%, 9% 0, 91% 0, 100% 50%, 91% 100%, 9% 100%);
 }
