@@ -111,7 +111,7 @@ export default function DesktopGateDecor({ ringing }: { ringing: boolean }) {
       ].map((pos, i) => (
         <div key={i} className="absolute z-20 w-[4.5%] max-w-[78px]" style={pos}>
           <div className="absolute -inset-[70%] -top-[130%] rounded-full bg-[radial-gradient(circle,rgba(255,190,90,0.5)_0%,rgba(255,170,60,0.15)_35%,transparent_65%)] motion-safe:animate-flicker" />
-          <Image src="/assets/decorations/diya-large.png" alt="" width={158} height={110} className="relative h-auto w-full" />
+          <Image src="/assets/decorations/diya-large.webp" alt="" width={158} height={110} className="relative h-auto w-full" />
         </div>
       ))}
 

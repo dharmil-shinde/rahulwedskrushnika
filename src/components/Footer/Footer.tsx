@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden rounded-t-[32px] bg-gradient-to-b from-maroon to-maroon-dark px-6 pb-28 pt-10 lg:pb-14 lg:pt-14 text-center text-ivory">
       <Image
-        src="/assets/decorations/garland-top.png"
+        src="/assets/decorations/garland-top.webp"
         alt=""
         width={375}
         height={250}
@@ -16,7 +16,7 @@ export default function Footer() {
       />
       <div className="relative">
         <Image
-          src="/assets/decorations/trishul-head.png"
+          src="/assets/decorations/trishul-head.webp"
           alt=""
           width={276}
           height={440}
@@ -27,7 +27,7 @@ export default function Footer() {
         </p>
         <p className="mt-1 font-serif text-xl text-gold-light">{formatDate(weddingDate)}</p>
         <Image
-          src="/assets/decorations/ornamental-divider-2.png"
+          src="/assets/decorations/ornamental-divider-2.webp"
           alt=""
           width={283}
           height={63}

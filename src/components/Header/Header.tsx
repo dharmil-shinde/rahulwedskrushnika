@@ -18,7 +18,7 @@ export default function Header() {
         aria-label={`${couple.groom} & ${couple.bride} — home`}
       >
         <Image
-          src="/assets/icons/monogram-rk.png"
+          src="/assets/icons/monogram-rk.webp"
           alt=""
           width={360}
           height={336}

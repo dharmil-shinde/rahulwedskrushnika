@@ -13,7 +13,7 @@ export default function SectionHeading({
   return (
     <div className="flex flex-col items-center text-center">
       <Image
-        src="/assets/decorations/lotus-divider.png"
+        src="/assets/decorations/lotus-divider.webp"
         alt=""
         width={239}
         height={67}

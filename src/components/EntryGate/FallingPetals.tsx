@@ -36,7 +36,7 @@ export default function FallingPetals() {
           transition={{ duration: p.duration, delay: p.delay, ease: "linear" }}
         >
           <Image
-            src={`/assets/decorations/petal-${p.img}.png`}
+            src={`/assets/decorations/petal-${p.img}.webp`}
             alt=""
             width={44}
             height={44}

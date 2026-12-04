@@ -11,7 +11,7 @@ export default function EventsSection() {
         <OrnateFrame className="px-3 pb-10 pt-8">
           {/* Shri Kedarnath temple in the Himalayas (watercolour; paper made transparent) */}
           <Image
-            src="/assets/hero/kedarnath-temple.png"
+            src="/assets/hero/kedarnath-temple.webp"
             alt="Watercolour of Shri Kedarnath temple among misty snow-capped Himalayan peaks"
             width={1200}
             height={397}

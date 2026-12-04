@@ -5,7 +5,7 @@ import Image from "next/image";
 import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useGateEntered } from "@/lib/useGateEntered";
 
-const SRC = "/assets/divine/shiv-parvati-standing.png";
+const SRC = "/assets/divine/shiv-parvati-standing.webp";
 
 /* Gold sparkles twinkling around the figures (position, delay, size in px). */
 const SPARKLES = [

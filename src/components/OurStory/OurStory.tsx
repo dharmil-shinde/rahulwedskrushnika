@@ -16,7 +16,7 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
     <section id="story" aria-label="Our Story" className="relative mt-14 overflow-hidden pb-36 pt-24 md:pb-44 lg:pb-52 lg:pt-28">
       {/* Watercolour blossom branches growing in from the screen edges */}
       <Image
-        src="/assets/decorations/blossom-branch-left.png"
+        src="/assets/decorations/blossom-branch-left.webp"
         alt=""
         width={1100}
         height={380}
@@ -24,7 +24,7 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
         className="pointer-events-none absolute left-0 top-2 w-[60%] max-w-[420px] opacity-90 drop-shadow-[0_6px_10px_rgba(48,37,31,0.12)] md:w-80 lg:w-[26rem]"
       />
       <Image
-        src="/assets/decorations/blossom-branch-rising.png"
+        src="/assets/decorations/blossom-branch-rising.webp"
         alt=""
         width={1100}
         height={543}
@@ -77,7 +77,7 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
       {/* Floral centrepiece leading into the timeline */}
       <Reveal className="mx-auto mt-12 w-[80%] max-w-[440px] lg:mt-16">
         <Image
-          src="/assets/decorations/floral-garland-centre.png"
+          src="/assets/decorations/floral-garland-centre.webp"
           alt=""
           width={1100}
           height={364}

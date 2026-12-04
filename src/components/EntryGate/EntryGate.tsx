@@ -14,7 +14,7 @@ import DesktopGateDecor from "./DesktopGateDecor";
 type Phase = "closed" | "opening" | "leaving";
 
 /*
- * Stage geometry, in pixels of temple-arch.png (487 × 653). The stage is
+ * Stage geometry, in pixels of temple-arch.webp (487 × 653). The stage is
  * 487 × 828 so the steps fit underneath. Every layer is positioned in % of the
  * stage, so the whole scene scales together.
  */
@@ -143,7 +143,7 @@ export default function EntryGate() {
                 }}
               >
                 <Image
-                  src="/assets/entrance/door-left.png"
+                  src="/assets/entrance/door-left.webp"
                   alt=""
                   fill
                   sizes="(max-width: 600px) 40vw, 230px"
@@ -159,7 +159,7 @@ export default function EntryGate() {
                 transition={{ duration: 2.2, ease: DOOR_EASE }}
               >
                 <Image
-                  src="/assets/entrance/door-right.png"
+                  src="/assets/entrance/door-right.webp"
                   alt=""
                   fill
                   sizes="(max-width: 600px) 40vw, 230px"
@@ -178,7 +178,7 @@ export default function EntryGate() {
               transition={{ duration: 0.5 }}
             >
               <Image
-                src="/assets/decorations/trishul-head.png"
+                src="/assets/decorations/trishul-head.webp"
                 alt=""
                 width={276}
                 height={440}
@@ -186,7 +186,7 @@ export default function EntryGate() {
                 className="h-auto w-[13cqw] drop-shadow-[0_0_3px_rgba(20,8,4,0.95)] drop-shadow-[0_0_12px_rgba(255,205,130,0.55)]"
               />
               <Image
-                src="/assets/decorations/om.png"
+                src="/assets/decorations/om.webp"
                 alt=""
                 width={96}
                 height={100}
@@ -203,7 +203,7 @@ export default function EntryGate() {
                 {couple.groom} <span className="font-script text-gold-light">&amp;</span> {couple.bride}
               </p>
               <Image
-                src="/assets/decorations/ornamental-divider.png"
+                src="/assets/decorations/ornamental-divider.webp"
                 alt=""
                 width={288}
                 height={65}
@@ -213,7 +213,7 @@ export default function EntryGate() {
 
             {/* Arch frame (drawn over the doors so the pillars hide the hinges) */}
             <Image
-              src="/assets/entrance/temple-arch.png"
+              src="/assets/entrance/temple-arch.webp"
               alt=""
               width={487}
               height={653}
@@ -228,7 +228,7 @@ export default function EntryGate() {
 
             {/* Steps — run to the bottom of the screen; the call to action sits on them */}
             <Image
-              src="/assets/entrance/temple-steps.png"
+              src="/assets/entrance/temple-steps.webp"
               alt=""
               width={522}
               height={192}
@@ -239,7 +239,7 @@ export default function EntryGate() {
 
             {/* Flower bushes framing the bottom corners of the steps */}
             <Image
-              src="/assets/decorations/flowers.png"
+              src="/assets/decorations/flowers.webp"
               alt=""
               width={325}
               height={159}
@@ -247,7 +247,7 @@ export default function EntryGate() {
               style={{ left: "-13%", top: Y(668), width: "44%", height: "auto" }}
             />
             <Image
-              src="/assets/decorations/flowers-rocks.png"
+              src="/assets/decorations/flowers-rocks.webp"
               alt=""
               width={337}
               height={158}
@@ -256,9 +256,9 @@ export default function EntryGate() {
             />
 
             {/* Diyas on the threshold, plus a large lit diya at the bottom corner */}
-            <Diya style={{ left: X(84), top: Y(588), width: X(70) }} src="/assets/decorations/diya-left.png" />
-            <Diya style={{ left: X(333), top: Y(588), width: X(70) }} src="/assets/decorations/diya-right.png" />
-            <Diya style={{ left: X(392), top: Y(758), width: X(78) }} src="/assets/decorations/diya-large.png" />
+            <Diya style={{ left: X(84), top: Y(588), width: X(70) }} src="/assets/decorations/diya-left.webp" />
+            <Diya style={{ left: X(333), top: Y(588), width: X(70) }} src="/assets/decorations/diya-right.webp" />
+            <Diya style={{ left: X(392), top: Y(758), width: X(78) }} src="/assets/decorations/diya-large.webp" />
           </m.div>
         </div>
 
@@ -307,7 +307,7 @@ function Bell({ side, ringing }: { side: "left" | "right"; ringing: boolean }) {
     >
       <div className="origin-top motion-safe:animate-sway">
         <Image
-          src={`/assets/decorations/bell-${side}.png`}
+          src={`/assets/decorations/bell-${side}.webp`}
           alt=""
           width={side === "left" ? 86 : 84}
           height={side === "left" ? 168 : 181}
@@ -335,14 +335,14 @@ function BackgroundDecor() {
       <div className="absolute inset-x-0 top-[6%] mx-auto h-[70%] w-full bg-[radial-gradient(closest-side,rgba(255,214,150,0.35),transparent)]" />
       {/* Garlands over the top corners, in front of the arch */}
       <Image
-        src="/assets/decorations/leaf-branch.png"
+        src="/assets/decorations/leaf-branch.webp"
         alt=""
         width={259}
         height={134}
         className="absolute -left-[6%] -top-[1%] z-20 w-[42%] max-w-[250px] lg:hidden"
       />
       <Image
-        src="/assets/decorations/garland-corner.png"
+        src="/assets/decorations/garland-corner.webp"
         alt=""
         width={297}
         height={302}

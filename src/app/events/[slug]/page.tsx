@@ -113,7 +113,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         <Reveal className="px-5 text-center lg:px-0 lg:text-left">
           <h1 className="font-script text-6xl leading-tight text-maroon lg:text-7xl">{event.title}</h1>
           <Image
-            src="/assets/decorations/ornamental-divider.png"
+            src="/assets/decorations/ornamental-divider.webp"
             alt=""
             width={288}
             height={65}

@@ -2,7 +2,7 @@ import type { Photo, StoryMilestone } from "@/types/wedding";
 
 /** Watercolour R K emblem shown above the Our Story heading. */
 export const storyEmblem: Photo = {
-  src: "/assets/story/rk-emblem.png",
+  src: "/assets/story/rk-emblem.webp",
   alt: "R K monogram in watercolour with Mahadev's trishul, damru, rudraksha and a Shivling",
   width: 900,
   height: 1043,

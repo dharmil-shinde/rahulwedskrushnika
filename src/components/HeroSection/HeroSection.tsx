@@ -44,7 +44,7 @@ export default function HeroSection() {
         <HeroNames />
         <HeroTitleLine>
           <Image
-            src="/assets/decorations/ornamental-divider.png"
+            src="/assets/decorations/ornamental-divider.webp"
             alt=""
             width={288}
             height={65}
@@ -90,7 +90,7 @@ function HeroFoliage() {
       {GRASS.map((g, i) => (
         <Image
           key={i}
-          src="/assets/hero/grass.png"
+          src="/assets/hero/grass.webp"
           alt=""
           width={1100}
           height={268}
@@ -127,7 +127,7 @@ function AmbientPetals() {
       {petals.map((p) => (
         <Image
           key={p.left}
-          src={`/assets/decorations/petal-${p.img}.png`}
+          src={`/assets/decorations/petal-${p.img}.webp`}
           alt=""
           width={44}
           height={44}

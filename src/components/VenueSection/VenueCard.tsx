@@ -65,7 +65,7 @@ export default function VenueCard({ venue }: { venue: Venue }) {
             {location?.name ?? "Venue to be announced"}
           </h3>
           <Image
-            src="/assets/decorations/ornamental-divider-2.png"
+            src="/assets/decorations/ornamental-divider-2.webp"
             alt=""
             width={283}
             height={63}

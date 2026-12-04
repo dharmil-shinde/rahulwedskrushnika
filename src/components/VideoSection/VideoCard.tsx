@@ -28,7 +28,7 @@ export default function VideoCard({ video }: { video: Video }) {
       <figcaption className="px-2 pb-3 pt-2 text-center">
         <span className="block font-script text-5xl leading-tight text-maroon">{video.title}</span>
         <Image
-          src="/assets/decorations/ornamental-divider.png"
+          src="/assets/decorations/ornamental-divider.webp"
           alt=""
           width={288}
           height={65}
