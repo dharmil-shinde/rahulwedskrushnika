@@ -4,9 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import type { WeddingEvent } from "@/types/wedding";
 import { dateParts, eventDayEndMs, formatDate } from "@/lib/dates";
+import { directionsUrl } from "@/lib/maps";
+import { eventLocations } from "@/lib/locations";
 import { useNowMinute } from "@/lib/useNow";
 import DownloadButton from "@/components/DownloadButton";
-import { CheckIcon, EventIconArt } from "@/components/icons";
+import { CheckIcon, DirectionsIcon, DownloadIcon, EventIconArt } from "@/components/icons";
 
 /**
  * One stop on the "Our Wedding Journey" timeline:
@@ -20,6 +22,10 @@ export default function EventCard({ event }: { event: WeddingEvent }) {
   const { day, suffix, month, year } = dateParts(event.date);
   const featured = event.featured;
   const art = event.cardArt;
+  // Events held at more than one place (e.g. Haldi at both family homes) list each place.
+  const places = eventLocations(event);
+  const multiPlace = places.length > 1;
+  const invitations = event.invitations ?? [];
 
   return (
     <article className="group relative grid grid-cols-[42%_30px_1fr] items-center pb-7 has-[a:focus-visible]:rounded-2xl has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-gold">
@@ -87,21 +93,80 @@ export default function EventCard({ event }: { event: WeddingEvent }) {
           </span>
         </p>
         {event.time && <p className="text-[0.95rem] lg:text-[1.075rem] font-bold leading-snug text-gold-dark">{event.time}</p>}
-        <p className="mt-1.5 line-clamp-3 text-[0.92rem] lg:text-[1.045rem] font-bold leading-snug text-temple/90">{event.description}</p>
+        <p
+          className={`mt-1.5 text-[0.92rem] lg:text-[1.045rem] font-bold leading-snug text-temple/90 ${
+            multiPlace ? "line-clamp-2" : "line-clamp-3"
+          }`}
+        >
+          {event.description}
+        </p>
+        {multiPlace && (
+          <ul className="mt-2 space-y-1.5" aria-label={`${event.title} venues`}>
+            {places.map((place) => (
+              <li
+                key={place.name}
+                className="flex items-center gap-2 rounded-xl border border-gold/45 bg-ivory-light/85 py-1.5 pl-2.5 pr-1.5"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-2 w-2 shrink-0 rounded-full ring-2 ring-offset-1 ring-offset-ivory-light ${
+                    place.side === "bride" ? "bg-[#c2577a] ring-[#c2577a]/30" : "bg-maroon ring-maroon/30"
+                  }`}
+                />
+                <span className="min-w-0 flex-1">
+                  {place.label && (
+                    <span className="block text-[0.66rem] uppercase leading-tight tracking-[0.16em] text-gold-dark lg:text-[0.74rem]">
+                      {place.label}
+                    </span>
+                  )}
+                  <span className="block break-words text-[0.88rem] font-bold leading-tight text-maroon lg:text-[1rem]">
+                    {place.name}
+                  </span>
+                </span>
+                <a
+                  href={directionsUrl(place)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Directions to ${place.name}${place.label ? ` (${place.label})` : ""}`}
+                  className="relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-b from-maroon to-maroon-dark text-ivory shadow-sm ring-1 ring-gold/60 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                >
+                  <DirectionsIcon className="h-4 w-4" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="mt-2 flex items-center gap-2">
           <span className="text-sm lg:text-base font-bold tracking-wide text-maroon underline decoration-gold/60 underline-offset-4 group-hover:decoration-maroon">
             View details →
           </span>
-          {event.invitation && (
+          {invitations.length === 1 && (
             <DownloadButton
               compact
-              href={event.invitation.image.src}
-              fileName={event.invitation.fileName}
+              href={invitations[0].image.src}
+              fileName={invitations[0].fileName}
               label={`Download ${event.title} invitation`}
               className="relative z-10 !h-9 !w-9"
             />
           )}
         </div>
+        {/* One invitation per family: a labelled download for each */}
+        {invitations.length > 1 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {invitations.map((inv) => (
+              <a
+                key={inv.image.src}
+                href={inv.image.src}
+                download={inv.fileName}
+                aria-label={`Download ${event.title} invitation${inv.label ? ` (${inv.label})` : ""}`}
+                className="relative z-10 inline-flex min-h-8 items-center gap-1.5 rounded-full border border-gold/60 bg-gradient-to-b from-ivory-light to-[#f3dfbd] px-2.5 text-[0.78rem] font-bold text-maroon shadow-[0_4px_10px_-6px_rgba(107,37,41,0.6)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:text-[0.9rem]"
+              >
+                <DownloadIcon className="h-3.5 w-3.5" strokeWidth={2.2} />
+                {inv.label ?? "Invitation"}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </article>
   );

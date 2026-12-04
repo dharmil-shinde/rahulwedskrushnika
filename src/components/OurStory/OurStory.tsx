@@ -7,23 +7,31 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import { LotusIcon } from "@/components/icons";
 
-export default function OurStory() {
+/**
+ * Spans the full screen width (its leaf and flower sprig sit against the screen
+ * edges); `contentClassName` keeps the content in the page column.
+ */
+export default function OurStory({ contentClassName = "" }: { contentClassName?: string }) {
   return (
-    <section id="story" aria-label="Our Story" className="relative mt-14 overflow-hidden px-2 py-12">
+    <section id="story" aria-label="Our Story" className="relative mt-14 overflow-hidden pb-36 pt-24 md:pb-44 lg:pb-52 lg:pt-28">
+      {/* Watercolour blossom branches growing in from the screen edges */}
       <Image
-        src="/assets/decorations/leaf-branch.png"
+        src="/assets/decorations/blossom-branch-left.png"
         alt=""
-        width={259}
-        height={134}
-        className="pointer-events-none absolute -left-10 top-0 w-40 opacity-40"
+        width={1100}
+        height={380}
+        sizes="(max-width: 768px) 60vw, 420px"
+        className="pointer-events-none absolute left-0 top-2 w-[60%] max-w-[420px] opacity-90 drop-shadow-[0_6px_10px_rgba(48,37,31,0.12)] md:w-80 lg:w-[26rem]"
       />
       <Image
-        src="/assets/decorations/flower-sprig.png"
+        src="/assets/decorations/blossom-branch-rising.png"
         alt=""
-        width={185}
-        height={142}
-        className="pointer-events-none absolute -right-8 bottom-6 w-32 opacity-50"
+        width={1100}
+        height={543}
+        sizes="(max-width: 768px) 62vw, 420px"
+        className="pointer-events-none absolute bottom-2 right-0 w-[62%] max-w-[420px] -scale-x-100 opacity-90 drop-shadow-[0_6px_10px_rgba(48,37,31,0.12)] md:w-80 lg:w-[26rem]"
       />
+      <div className={`relative px-2 ${contentClassName}`}>
       <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-14">
       <div>
       <Reveal className="relative mx-auto w-[62%] max-w-[300px]">
@@ -66,7 +74,19 @@ export default function OurStory() {
       </Reveal>
       </div>
 
-      <ol className="relative mx-auto mt-10 max-w-md lg:mt-16 lg:max-w-2xl">
+      {/* Floral centrepiece leading into the timeline */}
+      <Reveal className="mx-auto mt-12 w-[80%] max-w-[440px] lg:mt-16">
+        <Image
+          src="/assets/decorations/floral-garland-centre.png"
+          alt=""
+          width={1100}
+          height={364}
+          sizes="(max-width: 600px) 80vw, 440px"
+          className="h-auto w-full drop-shadow-[0_6px_10px_rgba(48,37,31,0.12)]"
+        />
+      </Reveal>
+
+      <ol className="relative mx-auto mt-8 max-w-md lg:mt-10 lg:max-w-2xl">
         <span
           className="absolute bottom-6 left-[22px] top-6 w-px bg-gradient-to-b from-gold/0 via-gold to-gold/0"
           aria-hidden="true"
@@ -95,6 +115,7 @@ export default function OurStory() {
           );
         })}
       </ol>
+      </div>
     </section>
   );
 }

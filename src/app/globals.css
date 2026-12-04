@@ -7,14 +7,16 @@
   --color-gold: #d6a85f;
   --color-gold-light: #f0d49a;
   --color-gold-dark: #8f6527;
-  --color-ivory: #f5e9d5;
-  --color-ivory-light: #fbf5ea;
+  /* Lightest gold-yellow cream (page background) and its lighter card tone */
+  --color-ivory: #fcf5df;
+  --color-ivory-light: #fffcf1;
   --color-sage: #71866a;
   --color-temple: #30251f;
 
-  --font-script: var(--font-great-vibes), "Brush Script MT", cursive;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-deva: var(--font-tiro-marathi), var(--font-cormorant), serif;
+  /* "Times Digits" comes first so every number (0-9) renders in Times New Roman */
+  --font-script: "Times Digits", var(--font-great-vibes), "Brush Script MT", cursive;
+  --font-serif: "Times Digits", var(--font-cormorant), Georgia, serif;
+  --font-deva: "Times Digits", var(--font-tiro-marathi), var(--font-cormorant), serif;
   /* Plain, sturdy serif for detail text that must read easily on phones */
   --font-times: "Times New Roman", Times, "Liberation Serif", serif;
 
@@ -23,6 +25,38 @@
   --animate-flicker: flicker 1.8s ease-in-out infinite;
   --animate-drift: drift 9s linear infinite;
   --animate-twinkle: twinkle 4s ease-in-out infinite;
+}
+
+/*
+ * Numbers: digits only (0-9) in Times New Roman. Placed first in every font stack, it changes
+ * just the numbers; letters fall through to the next font. Phones without Times New
+ * Roman (Android) use their built-in serif instead.
+ */
+@font-face {
+  font-family: "Times Digits";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Times"), local("Liberation Serif"),
+    local("Noto Serif"), local("NotoSerif-Regular"), local("Droid Serif");
+  font-weight: 100 500;
+  font-style: normal;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "Times Digits";
+  src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"), local("Times Bold"), local("Times-Bold"),
+    local("Liberation Serif Bold"), local("Noto Serif Bold"), local("NotoSerif-Bold"), local("Droid Serif Bold");
+  font-weight: 600 900;
+  font-style: normal;
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "Times Digits";
+  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Times Italic"),
+    local("Liberation Serif Italic"), local("Noto Serif Italic"), local("NotoSerif-Italic");
+  font-weight: 100 500;
+  font-style: italic;
+  unicode-range: U+0030-0039;
 }
 
 @keyframes glow {
@@ -183,6 +217,23 @@ html[data-entered] [data-entry-gate] {
 }
 
 @layer components {
+  /*
+   * Page background: golden satin sheen only. Soft diagonal bands of light, as on
+   * golden silk catching the light, over the cream base. The shade between the
+   * highlights is kept very faint, so the page always stays bright and never gloomy.
+   */
+  .paper-texture {
+    background-color: var(--color-ivory);
+    background-image: repeating-linear-gradient(
+      118deg,
+      rgb(255 255 255 / 0) 0px,
+      rgb(255 254 249 / 0.85) 90px,
+      rgb(255 255 255 / 0) 210px,
+      rgb(236 204 140 / 0.07) 330px,
+      rgb(255 255 255 / 0) 460px
+    );
+  }
+
   /* Thin antique-gold frame used on cards. */
   .gold-frame {
     border: 1px solid rgb(214 168 95 / 0.55);

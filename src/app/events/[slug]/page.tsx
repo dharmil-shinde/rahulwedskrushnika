@@ -8,6 +8,7 @@ import { videos } from "@/data/videos";
 import { coupleNames } from "@/data/wedding";
 import { formatDate } from "@/lib/dates";
 import { directionsUrl } from "@/lib/maps";
+import { eventLocations } from "@/lib/locations";
 import DatePill from "@/components/DatePill";
 import DownloadButton from "@/components/DownloadButton";
 import EmptyState from "@/components/EmptyState";
@@ -36,6 +37,10 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const event = getEvent(slug);
   if (!event) notFound();
 
+  const places = eventLocations(event);
+  const invitations = event.invitations ?? [];
+  // Cut-out card art suits the round medallion best; fall back to the illustration.
+  const medallionArt = event.cardArt ?? event.illustration;
   const photos = gallery[event.slug] ?? [];
   const eventVideos = videos.filter((v) => v.eventSlug === event.slug);
   const index = events.findIndex((e) => e.slug === event.slug);
@@ -43,68 +48,72 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   const next = events[index + 1];
 
   return (
-    <main className="mx-auto w-full max-w-[640px] pb-6 lg:max-w-3xl lg:pt-6">
-      {/* Event banner */}
-      <section className="relative overflow-hidden pb-8 pt-24 text-center">
-        <Image
-          src="/assets/hero/himalayan-background.png"
-          alt=""
-          fill
-          sizes="(max-width: 600px) 100vw, 600px"
-          className="scale-105 object-cover object-[80%_40%] opacity-35 blur-[2px]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory/30 via-ivory/70 to-ivory" />
-        <div className="relative px-5">
-          <Link
-            href="/#events"
-            className="absolute -top-20 left-3 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-base text-maroon hover:underline"
-          >
-            <ChevronLeftIcon className="h-5 w-5" />
-            Wedding Journey
-          </Link>
+    <main className="mx-auto w-full max-w-[640px] pb-6 lg:max-w-5xl lg:pt-6">
+      {/*
+        Event intro. Phones: medallion, then name and date, then the details card.
+        Desktop: medallion on the left; name, date and details on the right.
+      */}
+      <div className="relative pt-28 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:px-6 lg:pb-4 lg:pt-28">
+      <section aria-label={event.title} className="px-5 pb-8 text-center lg:pb-0">
           <Reveal>
-            <span className="mx-auto mt-4 grid h-24 w-24 place-items-center rounded-full border border-gold/60 bg-ivory-light text-gold-dark shadow-[0_10px_24px_-12px_rgba(107,37,41,0.6)]">
-              <EventIconArt icon={event.icon} className="h-16 w-16" />
-            </span>
-            <h1 className="mt-4 font-script text-6xl leading-tight text-maroon">{event.title}</h1>
-            <Image
-              src="/assets/decorations/ornamental-divider.png"
-              alt=""
-              width={288}
-              height={65}
-              className="mx-auto mt-1 w-52"
-            />
-            <div className="mt-3 flex justify-center">
-              <DatePill date={event.date} />
+            {/* Medallion: the event's artwork in a gold-ringed circle (gold icon if there is none) */}
+            <div className="relative mx-auto mt-6 w-60 sm:w-64 lg:mt-0 lg:w-80 xl:w-[22rem]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(240,212,154,0.6),transparent)] blur-md"
+              />
+              <div aria-hidden="true" className="absolute -inset-[18px] rounded-full border border-dashed border-gold/40" />
+              <div aria-hidden="true" className="absolute -inset-2.5 rounded-full border border-gold/55" />
+              <div className="relative aspect-square rounded-full p-1 shadow-[0_22px_40px_-20px_rgba(107,37,41,0.75)] [background:linear-gradient(160deg,#f0d49a,#d6a85f_45%,#a77a35)]">
+                <div className="relative h-full w-full overflow-hidden rounded-full bg-[radial-gradient(circle_at_50%_40%,#fffdf6_0%,#f8ebcf_62%,#efd8ab_100%)]">
+                  {medallionArt ? (
+                    <Image
+                      src={medallionArt.src}
+                      alt={medallionArt.alt}
+                      fill
+                      preload
+                      sizes="(max-width: 1024px) 256px, 352px"
+                      className="object-contain p-[9%]"
+                    />
+                  ) : (
+                    <span className="grid h-full w-full place-items-center text-gold-dark">
+                      <EventIconArt icon={event.icon} className="h-1/2 w-1/2" />
+                    </span>
+                  )}
+                </div>
+              </div>
             </div>
           </Reveal>
-        </div>
       </section>
 
-      {/* Illustrated poster, when the event has one */}
-      {event.illustration && (
-        <section aria-label={`${event.title} illustration`} className="px-4 pb-8">
-          <Reveal>
-            <figure className="gold-frame overflow-hidden rounded-[28px] bg-ivory-light p-2">
-              <Image
-                src={event.illustration.src}
-                alt={event.illustration.alt}
-                width={event.illustration.width}
-                height={event.illustration.height}
-                sizes="(max-width: 600px) 100vw, 600px"
-                preload
-                className="h-auto w-full rounded-[22px]"
-              />
-            </figure>
-          </Reveal>
-        </section>
-      )}
+      <div>
+        {/* Back link: top-left corner on phones, above the name on desktop */}
+        <Link
+          href="/#events"
+          className="absolute left-3 top-8 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-base text-maroon hover:underline lg:static lg:-ml-2 lg:mb-2"
+        >
+          <ChevronLeftIcon className="h-5 w-5" />
+          Wedding Journey
+        </Link>
+        <Reveal className="px-5 text-center lg:px-0 lg:text-left">
+          <h1 className="font-script text-6xl leading-tight text-maroon lg:text-7xl">{event.title}</h1>
+          <Image
+            src="/assets/decorations/ornamental-divider.png"
+            alt=""
+            width={288}
+            height={65}
+            className="mx-auto mt-1 w-52 lg:mx-0"
+          />
+          <div className="mt-3 flex justify-center lg:justify-start">
+            <DatePill date={event.date} />
+          </div>
+        </Reveal>
 
       {/* Details */}
-      <section aria-label="Event details" className="px-4">
+      <section aria-label="Event details" className="mt-8 px-4 lg:mt-7 lg:px-0">
         <Reveal>
-          <div className="gold-frame rounded-[28px] bg-ivory-light/85 px-5 py-6 font-times font-bold">
-            <p className="text-center text-lg lg:text-xl leading-relaxed text-temple">{event.description}</p>
+          <div className="gold-frame rounded-[28px] bg-ivory-light/85 px-5 py-6 font-times font-bold lg:px-7">
+            <p className="text-center text-lg lg:text-left lg:text-xl leading-relaxed text-temple">{event.description}</p>
             <dl className="mt-5 space-y-3 border-t border-gold/30 pt-5">
               <div className="flex items-start gap-3">
                 <dt>
@@ -113,28 +122,48 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
                 </dt>
                 <dd className="text-lg lg:text-xl text-temple">{event.time ?? "Time to be announced"}</dd>
               </div>
-              <div className="flex items-start gap-3">
-                <dt>
-                  <MapPinIcon className="mt-0.5 h-6 w-6 text-maroon" />
-                  <span className="sr-only">Location</span>
-                </dt>
-                <dd className="text-lg lg:text-xl text-temple">
-                  {event.location ? (
-                    <>
-                      <span className="block">{event.location.name}</span>
-                      {event.location.address && (
-                        <span className="block text-temple/85">{event.location.address}</span>
-                      )}
-                    </>
-                  ) : (
-                    "Location to be announced"
-                  )}
-                </dd>
-              </div>
+              {places.length === 0 && (
+                <div className="flex items-start gap-3">
+                  <dt>
+                    <MapPinIcon className="mt-0.5 h-6 w-6 text-maroon" />
+                    <span className="sr-only">Location</span>
+                  </dt>
+                  <dd className="text-lg lg:text-xl text-temple">Location to be announced</dd>
+                </div>
+              )}
+              {places.map((place) => (
+                <div key={place.name} className="flex items-start gap-3">
+                  <dt>
+                    <MapPinIcon className="mt-0.5 h-6 w-6 text-maroon" />
+                    <span className="sr-only">{place.label ?? "Location"}</span>
+                  </dt>
+                  <dd className="min-w-0 flex-1 text-lg lg:text-xl text-temple">
+                    {place.label && (
+                      <span className="block font-serif text-sm font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                        {place.label}
+                      </span>
+                    )}
+                    <span className="block">{place.name}</span>
+                    {place.address && <span className="block text-temple/85">{place.address}</span>}
+                    {/* With several places, each gets its own directions link */}
+                    {places.length > 1 && (
+                      <a
+                        href={directionsUrl(place)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex min-h-10 items-center gap-2 rounded-full border border-gold/80 bg-ivory-light px-4 font-serif text-base font-semibold text-maroon hover:bg-[#f7ecd0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                      >
+                        <DirectionsIcon className="h-4 w-4" />
+                        Directions{place.label ? ` · ${place.label}` : ""}
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              ))}
             </dl>
-            {event.location && (
+            {places.length === 1 && (
               <a
-                href={directionsUrl(event.location)}
+                href={directionsUrl(places[0])}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-maroon to-maroon-dark font-serif text-xl text-ivory shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
@@ -146,36 +175,58 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </div>
         </Reveal>
       </section>
+      </div>
+      </div>
 
-      {/* Invitation card with download */}
-      {event.invitation && (
+      {/* Below the intro, desktop returns to a narrower reading column */}
+      <div className="lg:mx-auto lg:max-w-3xl">
+
+      {/* Invitation cards with download (one per family when each printed their own) */}
+      {invitations.length > 0 && (
         <section aria-label={`${event.title} invitation`} className="px-4 pt-12">
           <Reveal>
-            <SectionHeading title="Invitation" subtitle="With love, from our families" />
-          </Reveal>
-          <Reveal className="mt-5">
-            <a
-              href={event.invitation.image.src}
-              target="_blank"
-              rel="noopener"
-              className="gold-frame block overflow-hidden rounded-[28px] bg-ivory-light p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
-              aria-label="Open the invitation full size"
-            >
-              <Image
-                src={event.invitation.image.src}
-                alt={event.invitation.image.alt}
-                width={event.invitation.image.width}
-                height={event.invitation.image.height}
-                sizes="(max-width: 600px) 100vw, 600px"
-                className="h-auto w-full rounded-[22px]"
-              />
-            </a>
-            <DownloadButton
-              href={event.invitation.image.src}
-              fileName={event.invitation.fileName}
-              className="mt-4"
+            <SectionHeading
+              title={invitations.length > 1 ? "Invitations" : "Invitation"}
+              subtitle="With love, from our families"
             />
           </Reveal>
+          <div className={`mt-5 grid gap-10 ${invitations.length > 1 ? "lg:grid-cols-2 lg:gap-6" : ""}`}>
+            {invitations.map((inv, i) => (
+              <Reveal key={inv.image.src} delay={i * 0.08}>
+                {invitations.length > 1 && inv.label && (
+                  <p className="mb-3 flex items-center justify-center gap-2 font-serif text-lg font-semibold uppercase tracking-[0.18em] text-gold-dark">
+                    <span
+                      aria-hidden="true"
+                      className={`h-2 w-2 rounded-full ${inv.side === "bride" ? "bg-[#c2577a]" : "bg-maroon"}`}
+                    />
+                    {inv.label}
+                  </p>
+                )}
+                <a
+                  href={inv.image.src}
+                  target="_blank"
+                  rel="noopener"
+                  className="gold-frame block overflow-hidden rounded-[28px] bg-ivory-light p-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                  aria-label={`Open the ${inv.label ? `${inv.label.toLowerCase()} ` : ""}invitation full size`}
+                >
+                  <Image
+                    src={inv.image.src}
+                    alt={inv.image.alt}
+                    width={inv.image.width}
+                    height={inv.image.height}
+                    sizes={invitations.length > 1 ? "(max-width: 1024px) 100vw, 380px" : "(max-width: 600px) 100vw, 600px"}
+                    className="h-auto w-full rounded-[22px]"
+                  />
+                </a>
+                <DownloadButton
+                  href={inv.image.src}
+                  fileName={inv.fileName}
+                  label={invitations.length > 1 && inv.label ? `Download · ${inv.label}` : "Download Invitation"}
+                  className="mt-4"
+                />
+              </Reveal>
+            ))}
+          </div>
         </section>
       )}
 
@@ -228,6 +279,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </Link>
         )}
       </nav>
+      </div>
     </main>
   );
 }

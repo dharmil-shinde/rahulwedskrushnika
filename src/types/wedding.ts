@@ -6,6 +6,10 @@ export interface EventLocation {
   address?: string;
   /** Text used for the Google Maps directions link. Defaults to name + address. */
   mapQuery?: string;
+  /** Whose place this is, shown above the address, e.g. "Bride's side" or "Groom's side". */
+  label?: string;
+  /** Which family the label refers to; picks the small icon next to it. */
+  side?: "bride" | "groom";
 }
 
 export interface WeddingEvent {
@@ -19,6 +23,11 @@ export interface WeddingEvent {
   startsAt?: string;
   description: string;
   location?: EventLocation;
+  /**
+   * Use instead of `location` when the event is held at more than one place,
+   * e.g. a Haldi at the bride's home and at the groom's home. Give each a `label`.
+   */
+  locations?: EventLocation[];
   icon: EventIcon;
   /** Highlighted as the main event in the journey list. */
   featured?: boolean;
@@ -38,12 +47,20 @@ export interface WeddingEvent {
   venueArt?: Photo;
   /** Leave this event's location out of the Venue section (it still shows on the event page). */
   hideFromVenues?: boolean;
-  /** Invitation card guests can view and download. */
-  invitation?: {
-    image: Photo;
-    /** File name used when the guest downloads it. */
-    fileName: string;
-  };
+  /**
+   * Invitation cards guests can view and download. Families may each print their own,
+   * so list one per family with a `label` (e.g. "Bride's side") and `side`.
+   */
+  invitations?: Invitation[];
+}
+
+export interface Invitation {
+  image: Photo;
+  /** File name used when the guest downloads it. */
+  fileName: string;
+  /** Whose card this is, e.g. "Bride's side". Shown when an event has more than one. */
+  label?: string;
+  side?: "bride" | "groom";
 }
 
 export interface Photo {
@@ -64,6 +81,8 @@ export interface Video {
   src: string;
   /** Thumbnail image path (required for "file" videos). */
   poster?: string;
+  /** "portrait" for upright phone videos (9:16 frame). Defaults to landscape (16:9). */
+  orientation?: "portrait" | "landscape";
 }
 
 export interface StoryMilestone {

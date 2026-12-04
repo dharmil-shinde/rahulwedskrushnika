@@ -17,6 +17,15 @@ export default function EventsSection() {
             height={397}
             sizes="(max-width: 640px) 96vw, 672px"
             className="mx-auto h-auto w-full max-w-2xl saturate-150"
+            // The watercolour keeps a faint paper tint; fade its edges so no box shows on the page.
+            style={{
+              maskImage:
+                "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 92%, transparent)",
+              maskComposite: "intersect",
+              WebkitMaskImage:
+                "linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 92%, transparent)",
+              WebkitMaskComposite: "source-in",
+            }}
           />
           <h2 id="events-title" className="mt-1 text-center font-serif text-[1.9rem] font-semibold text-maroon">
             Our Wedding Journey

@@ -9,6 +9,23 @@ const mewadHall: EventLocation = {
   mapQuery: "Mewada Hall, Bhandup West, Mumbai 400078",
 };
 
+/** Bride's family home (Pasandi was held here; bride's side of the Haldi). */
+const brideHome: EventLocation = {
+  name: "Kiran Colony",
+  address: "Kolshet, Thane",
+  mapQuery: "Kiran Colony, Kolshet, Thane",
+  label: "Bride's side",
+  side: "bride",
+};
+
+/** Groom's side of the Haldi. */
+const groomHome: EventLocation = {
+  name: "Siddhivinayak Society",
+  address: "Anandgad, near Sanjay Medical, Vikhroli Parkside, Mumbai",
+  label: "Groom's side",
+  side: "groom",
+};
+
 /**
  * All wedding events live here. Edit this file to update dates, times,
  * locations or descriptions. Components read from it and need no changes.
@@ -19,10 +36,28 @@ export const events: WeddingEvent[] = [
   {
     slug: "pasandi",
     title: "Pasandi",
-    date: "2026-11-30",
+    date: "2026-11-29",
+    time: "4:00 PM",
+    startsAt: "2026-11-29T16:00:00+05:30",
+    location: { ...brideHome, label: "Bride's home" },
+    // A family gathering at home, so it is not listed in the Venue section.
+    hideFromVenues: true,
     description:
       "The first blessing of our journey: both families came together and happily approved the match.",
     icon: "sweets",
+    illustration: {
+      src: "/assets/events/pasandi/pasanticha-karyakram-marathi.png",
+      alt: "पसंतीचा कार्यक्रम illustration: Rahul and Krushnika embracing in pink, framed by a decorated arch with banana plants, peacocks and lotuses",
+      width: 1000,
+      height: 1122,
+    },
+    cardArt: {
+      src: "/assets/events/pasandi/pasanticha-karyakram-marathi.png",
+      alt: "पसंतीचा कार्यक्रम illustration of Rahul and Krushnika",
+      width: 1000,
+      height: 1122,
+      fit: "contain",
+    },
   },
   {
     slug: "sakarpuda",
@@ -47,15 +82,30 @@ export const events: WeddingEvent[] = [
       height: 1145,
       fit: "contain",
     },
-    invitation: {
-      image: {
-        src: "/assets/events/sakarpuda/invitation.jpg",
-        alt: "Sakharpuda invitation card for Rahul and Krushnika, in Marathi",
-        width: 2000,
-        height: 2499,
+    invitations: [
+      {
+        label: "Bride's side",
+        side: "bride",
+        image: {
+          src: "/assets/events/sakarpuda/invitation-bride.jpg",
+          alt: "Sakharpuda invitation card from the bride's family (Bhostekar parivar), in Marathi, with golden elephants and Shri Ganesh",
+          width: 2000,
+          height: 2000,
+        },
+        fileName: "Krushnika-Rahul-Sakharpuda-Invitation-Bride-Side.jpg",
       },
-      fileName: "Rahul-Krushnika-Sakharpuda-Invitation.jpg",
-    },
+      {
+        label: "Groom's side",
+        side: "groom",
+        image: {
+          src: "/assets/events/sakarpuda/invitation.jpg",
+          alt: "Sakharpuda invitation card from the groom's family (More parivar), in Marathi",
+          width: 2000,
+          height: 2499,
+        },
+        fileName: "Rahul-Krushnika-Sakharpuda-Invitation-Groom-Side.jpg",
+      },
+    ],
   },
   {
     slug: "haldi",
@@ -63,10 +113,8 @@ export const events: WeddingEvent[] = [
     date: "2027-02-24",
     time: "6:00 PM",
     startsAt: "2027-02-24T18:00:00+05:30",
-    location: {
-      name: "Siddhivinayak Society",
-      address: "Anandgad, near Sanjay Medical, Vikhroli Parkside, Mumbai",
-    },
+    // Held at both family homes.
+    locations: [brideHome, groomHome],
     hideFromVenues: true,
     description:
       "A joyful evening of turmeric, music and laughter as family and friends bless the couple on the eve of the wedding.",

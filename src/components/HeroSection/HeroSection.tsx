@@ -14,9 +14,14 @@ import Reveal from "@/components/Reveal";
  */
 export default function HeroSection() {
   return (
-    <section id="home" aria-label="Home" className="relative">
-      {/* Divine scene */}
-      <div className="relative aspect-[390/430] w-full overflow-hidden md:aspect-auto md:h-[78vh] md:min-h-[560px] lg:h-dvh lg:min-h-[640px]">
+    <section id="home" aria-label="Home" className="relative isolate">
+      {/* Plain cream behind the hero (no paper texture); its foot fades into the textured page */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-ivory [mask-image:linear-gradient(to_bottom,#000_calc(100%-120px),transparent)]"
+      />
+      {/* Divine scene; its foot fades out (mask) into the textured page below */}
+      <div className="relative aspect-[390/430] w-full overflow-hidden [mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.2)_15%,#000_30%)] md:aspect-auto md:h-[78vh] md:min-h-[560px] lg:h-dvh lg:min-h-[640px] lg:[mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.2)_11%,#000_22%)]">
         {/* Background is low resolution, so it gets a soft depth-of-field blur on purpose */}
         <Image
           src="/assets/hero/himalayan-background.png"
@@ -65,7 +70,6 @@ export default function HeroSection() {
           height={93}
           className="absolute -left-[6%] bottom-[2%] w-[40%] md:w-[26%] lg:-left-[2%] lg:w-[16%]"
         />
-        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-t from-ivory via-ivory/80 to-transparent lg:h-[22%]" />
         <AmbientPetals />
       </div>
 

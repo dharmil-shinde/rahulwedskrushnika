@@ -5,14 +5,19 @@ import GallerySection from "@/components/GallerySection/GallerySection";
 import VideoSection from "@/components/VideoSection/VideoSection";
 import VenueSection from "@/components/VenueSection/VenueSection";
 
+/** Phones/tablets: single 640px column. Desktop: wider container with two-column layouts. */
+const column = "mx-auto w-full max-w-[640px] lg:max-w-6xl lg:px-6";
+
 export default function Home() {
   return (
     <main>
       <HeroSection />
-      {/* Phones/tablets: single 640px column. Desktop: wider container with two-column layouts. */}
-      <div className="mx-auto w-full max-w-[640px] lg:max-w-6xl lg:px-6">
+      <div className={column}>
         <EventsSection />
-        <OurStory />
+      </div>
+      {/* Full screen width, so its leaf and flower sprig reach the screen edges; content stays in the column */}
+      <OurStory contentClassName={column} />
+      <div className={column}>
         <GallerySection />
         <VideoSection />
         <VenueSection />

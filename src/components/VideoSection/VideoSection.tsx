@@ -10,10 +10,11 @@ export default function VideoSection() {
       <Reveal>
         <SectionHeading title="Videos" subtitle="Relive the celebrations" />
       </Reveal>
-      <div className="mt-6 flex flex-col gap-5 lg:grid lg:grid-cols-2">
+      {/* Cards wrap and stay centred, so a single upright phone video sits in the middle */}
+      <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:flex-wrap lg:items-start lg:justify-center">
         {videos.length > 0 ? (
           videos.map((video) => (
-            <Reveal key={video.id}>
+            <Reveal key={video.id} className={video.orientation === "portrait" ? "lg:w-[360px]" : "lg:w-[calc(50%-0.75rem)]"}>
               <VideoCard video={video} />
             </Reveal>
           ))

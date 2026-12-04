@@ -1,4 +1,5 @@
 import { events } from "@/data/events";
+import { eventLocations } from "@/lib/locations";
 import SectionHeading from "@/components/SectionHeading";
 import EmptyState from "@/components/EmptyState";
 import Reveal from "@/components/Reveal";
@@ -14,16 +15,18 @@ function venuesFromEvents(): Venue[] {
   const byName = new Map<string, Pick<Venue, "location" | "events">>();
   for (const event of events) {
     if (event.hideFromVenues) continue;
-    if (event.location) {
-      const existing = byName.get(event.location.name);
+    const places = eventLocations(event);
+    for (const location of places) {
+      const existing = byName.get(location.name);
       if (existing) {
         existing.events.push(event);
         continue;
       }
-      const group = { location: event.location, events: [event] };
-      byName.set(event.location.name, group);
+      const group = { location, events: [event] };
+      byName.set(location.name, group);
       groups.push(group);
-    } else if (event.featured) {
+    }
+    if (places.length === 0 && event.featured) {
       groups.push({ events: [event] });
     }
   }
