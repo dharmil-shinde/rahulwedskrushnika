@@ -120,8 +120,8 @@ export default function HeroSection() {
         </HeroTitleLine>
       </HeroTitleBlock>
       <HeroFoliage />
-      {/* Family invocations, top centre: below the logo on phones, between logo and menu on desktop */}
-      <InvocationCycle className="absolute inset-x-0 top-[6.5rem] z-20 flex justify-center lg:top-6" />
+      {/* Family invocations, top centre: above the logo on phones, between logo and menu on desktop */}
+      <InvocationCycle className="absolute inset-x-0 top-1 z-20 flex justify-center lg:top-6" />
     </section>
   );
 }
