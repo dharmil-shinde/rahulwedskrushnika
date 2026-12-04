@@ -95,7 +95,6 @@ export default function EntryGate() {
             {/*
               Kedarnath view revealed behind the doors: the same landscape as the hero,
               centred on the temple, so the zoom through the doorway lands on the same scene.
-              (Was /assets/entrance/entrance-background.png.)
             */}
             <div
               className="absolute overflow-hidden bg-gradient-to-b from-[#5fb6fd] to-[#69bdfe]"

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { tagline, weddingDate } from "@/data/wedding";
 import DatePill from "@/components/DatePill";
 import HeroNames from "./HeroNames";
-// import HeroDivine from "./HeroDivine"; // seated Mahadev & Parvati, commented out below
 import HeroCouple from "./HeroCouple";
 import InvocationCycle from "./InvocationCycle";
 import Countdown from "@/components/Countdown/Countdown";
@@ -24,63 +23,6 @@ export default function HeroSection() {
       />
       {/* Divine scene; its foot fades out (mask) into the textured page below */}
       <div className="relative aspect-[390/430] w-full overflow-hidden [mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.2)_15%,#000_30%)] md:aspect-auto md:h-[78vh] md:min-h-[560px] lg:h-dvh lg:min-h-[640px] lg:[mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.2)_11%,#000_22%)]">
-        {/*
-          OLD HERO ARTWORK (commented out 2026-12-04; a new set of decorations is being made).
-          Kept here so each piece can be brought back.
-
-          Himalayan background (low resolution, so it had a soft blur on purpose):
-          <Image
-            src="/assets/hero/himalayan-background.png"
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            className="scale-105 object-cover object-[82%_40%] blur-[1.5px] saturate-[1.08] lg:blur-[2.5px]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f6c98d]/25 via-transparent to-transparent" />
-
-          Left: blossom branch with a brass bell and lantern, cut along its top and left edges:
-          <Image
-            src="/assets/hero/blossom-lantern-left.png"
-            alt=""
-            width={487}
-            height={807}
-            preload
-            sizes="(max-width: 768px) 52vw, (max-width: 1024px) 34vw, 22vw"
-            className="pointer-events-none absolute left-0 top-0 h-auto w-[51.75%] select-none opacity-75 blur-[0.7px] saturate-[0.9] md:w-[34%] lg:w-[22%]"
-          />
-
-          Right: hanging wisteria branch, cut along its top and right edges:
-          <Image
-            src="/assets/decorations/garland-hanging.png"
-            alt=""
-            width={272}
-            height={303}
-            className="pointer-events-none absolute -right-[1%] -top-[1%] w-[34%] select-none opacity-95 md:w-[22%] lg:w-[15%]"
-          />
-
-          Mahadev & Parvati seated on a rock (HeroDivine.tsx):
-          <HeroDivine />
-
-          Blossom branch, unflipped so the cut end of the stem runs off the right edge:
-          <Image
-            src="/assets/decorations/blossom-branch.png"
-            alt=""
-            width={213}
-            height={160}
-            className="absolute -right-[10%] bottom-[9%] w-[36%] md:-right-[4%] md:w-[22%] lg:w-[14%]"
-          />
-
-          Foreground flowers, bottom left:
-          <Image
-            src="/assets/hero/foreground-flowers.png"
-            alt=""
-            width={202}
-            height={93}
-            className="absolute -left-[6%] bottom-[2%] w-[40%] md:w-[26%] lg:-left-[2%] lg:w-[16%]"
-          />
-        */}
-
         {/* Kedarnath temple in the Himalayas */}
         <Image
           src="/assets/hero/kedarnath-landscape.jpg"

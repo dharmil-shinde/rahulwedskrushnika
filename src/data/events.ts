@@ -70,10 +70,10 @@ export const events: WeddingEvent[] = [
       "Our engagement ceremony, where the families exchange sugar and gifts and Rahul and Krushnika exchange rings.",
     icon: "rings",
     illustration: {
-      src: "/assets/events/sakarpuda/engagement-illustration.jpg",
-      alt: "Illustrated welcome poster: Rahul and Krushnika seated together on a swing, framed by plants and golden umbrellas",
-      width: 912,
-      height: 1368,
+      src: "/assets/events/sakarpuda/sakharpuda-marathi.png",
+      alt: "साखरपुडा illustration: Rahul and Krushnika in traditional dress, with peacocks and banana plants",
+      width: 1000,
+      height: 1145,
     },
     cardArt: {
       src: "/assets/events/sakarpuda/sakharpuda-marathi.png",
