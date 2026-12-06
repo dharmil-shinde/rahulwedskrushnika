@@ -25,7 +25,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Mahadev & Mata Parvati standing hand in hand, on the left of the hero.
- *  - Arrival (once the temple gate opens): a golden burst of light, and the figures rise into view.
+ *  - Arrival (once the Sacred Touch intro hands over): a golden burst of light, and the figures rise into view.
  *  - Then: a gentle float, a breathing halo with slowly turning rays, and twinkling sparkles.
  *  - Desktop: they shift a little with the mouse, the halo the other way, for depth.
  * Reduced motion: no float, rays, sparkles or parallax; they simply fade in.

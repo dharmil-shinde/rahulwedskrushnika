@@ -9,7 +9,7 @@ const SHOWN = { clipPath: "inset(-30% -5% -30% -5%)", opacity: 1 };
 
 /**
  * Couple names in script with a left-to-right "handwriting" reveal that plays
- * as the temple gate opens onto the page, plus a looping gold shine
+ * as the Sacred Touch intro hands over to the page, plus a looping gold shine
  * (see .text-shine in globals.css).
  */
 export default function HeroNames() {

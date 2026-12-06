@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-/** Watches <html data-entered>, which is set once the visitor is past the temple gate. */
+/** Watches <html data-entered>, which is set once the Sacred Touch intro has finished. */
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-entered"] });
@@ -15,7 +15,7 @@ function subscribe(onChange: () => void) {
 const getSnapshot = () => document.documentElement.dataset.entered === "1";
 const getServerSnapshot = () => false;
 
-/** True once the entry gate has finished (or was skipped for a returning visitor). */
+/** True once the Sacred Touch intro has finished. */
 export function useGateEntered() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

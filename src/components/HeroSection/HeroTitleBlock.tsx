@@ -21,7 +21,7 @@ const line: Variants = {
 };
 
 /**
- * Hero title block. It stays hidden until the visitor is past the temple gate
+ * Hero title block. It stays hidden until the Sacred Touch intro has finished
  * (or, for a returning visitor, until the page has loaded), and then the panel
  * and its contents come in together, so the panel is never seen empty.
  */

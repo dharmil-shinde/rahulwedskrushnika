@@ -6,6 +6,7 @@ import type { Video } from "@/types/wedding";
 import { getEvent } from "@/data/events";
 import { formatDate } from "@/lib/dates";
 import { PlayIcon } from "@/components/icons";
+import { VIDEO_PLAY_EVENT } from "@/lib/music";
 
 /**
  * A framed keepsake card: the event name above, the video below in a gold-rimmed window.
@@ -69,7 +70,11 @@ export default function VideoCard({ video }: { video: Video }) {
         ) : (
           <button
             type="button"
-            onClick={() => setPlaying(true)}
+            onClick={() => {
+              setPlaying(true);
+              // The background music cannot see inside a YouTube embed, so tell it a video started.
+              if (video.kind === "youtube") window.dispatchEvent(new Event(VIDEO_PLAY_EVENT));
+            }}
             className="group absolute inset-0 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-gold"
             aria-label={`Play video: ${video.title}`}
           >

@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Great_Vibes, Tiro_Devanagari_Marathi } from "next/font/google";
 import "./globals.css";
 import Providers from "@/components/Providers";
-import EntryGate from "@/components/EntryGate/EntryGate";
-import { ENTERED_KEY } from "@/lib/session";
+import SacredTouchIntro from "@/components/SacredTouchIntro/SacredTouchIntro";
+import BackgroundMusic from "@/components/BackgroundMusic/BackgroundMusic";
+import { introStartScript } from "@/components/SacredTouchIntro/startScript";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import MobileNavigation from "@/components/MobileNavigation/MobileNavigation";
@@ -41,9 +42,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-/** Runs before paint: if the visitor already entered this session, skip the temple gate. */
-const skipGateScript = `try{if(sessionStorage.getItem(${JSON.stringify(ENTERED_KEY)})==="1")document.documentElement.dataset.entered="1"}catch(e){}`;
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -51,9 +49,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${cormorant.variable} ${greatVibes.variable} ${tiroMarathi.variable} antialiased`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: skipGateScript }} />
-      </head>
       <body>
         <Providers>
           <div className="relative min-h-dvh w-full overflow-x-clip paper-texture">
@@ -62,7 +57,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </div>
           <MobileNavigation />
-          <EntryGate />
+          <BackgroundMusic />
+          <SacredTouchIntro />
+          {/* Starts the intro as soon as its images are ready, before hydration */}
+          <script dangerouslySetInnerHTML={{ __html: introStartScript }} />
         </Providers>
       </body>
     </html>

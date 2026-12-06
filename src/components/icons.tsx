@@ -128,6 +128,31 @@ export function PlayIcon(props: IconProps) {
   );
 }
 
+/** A pair of music notes. */
+export function MusicIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 17.5V6.2l10-2v11.3" />
+      <path d="M9 10l10-2" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="16.5" cy="15.5" r="2.5" />
+    </Svg>
+  );
+}
+
+/** Music notes struck through: the music is off. */
+export function MusicOffIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M9 17.5V6.2l10-2v11.3" />
+      <path d="M9 10l10-2" />
+      <circle cx="6.5" cy="17.5" r="2.5" />
+      <circle cx="16.5" cy="15.5" r="2.5" />
+      <path d="M3.5 3.5l17 17" />
+    </Svg>
+  );
+}
+
 /* ---------- Bottom navigation icons ---------- */
 
 export function HomeIcon(props: IconProps) {
