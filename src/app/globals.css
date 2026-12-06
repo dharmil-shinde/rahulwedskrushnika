@@ -2,6 +2,8 @@
 
 /* Phones with short screens (e.g. iPhone SE): the gate screen tightens its text. */
 @custom-variant short-phone (@media (max-height: 780px) and (width < 64rem));
+/* Laptops with short screens (e.g. 1366×768): the gate inscription tightens so the gate stays large. */
+@custom-variant short-desk (@media (max-height: 860px) and (width >= 64rem));
 
 @theme {
   /* Brand palette (plan.md §2.2) */

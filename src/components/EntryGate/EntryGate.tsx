@@ -10,12 +10,15 @@ import { ArrowRightIcon, LotusIcon } from "@/components/icons";
 import { ENTERED_KEY } from "@/lib/session";
 import { useGateEntered } from "@/lib/useGateEntered";
 import FallingPetals from "./FallingPetals";
-import DesktopGateDecor from "./DesktopGateDecor";
+import DesktopGateStage, { DesktopGateBackground } from "./DesktopGateStage";
 import GateSparkles from "./GateSparkles";
 
 type Phase = "closed" | "opening" | "leaving";
 
 /*
+ * Phones and tablets (below lg) use the temple gate below; desktop uses the marble gate in a
+ * Himalayan meadow (DesktopGateStage). The inscription and the Enter button are shared.
+ *
  * Stage geometry, in pixels of the gate artwork (design/asset-sheets/gate-sheet-2026-12-04.png),
  * which was drawn at one scale: the carved arch (812 × 741) stands on the steps (1087 × 304),
  * and the two doors (251 × 624 each) fill its doorway. The stage is 1087 × 927. Every layer is
@@ -72,6 +75,9 @@ export default function EntryGate() {
   };
 
   const isOpen = phase !== "closed";
+  const zooming = phase === "leaving" && !reduceMotion;
+  // Both stages are mounted (one is hidden by CSS), so this can be called twice.
+  const doorsOpened = () => setPhase((p) => (p === "opening" ? "leaving" : p));
 
   return (
     <m.div
@@ -87,33 +93,42 @@ export default function EntryGate() {
         if (phase === "leaving") finish();
       }}
     >
-      <div className="relative h-dvh w-full overflow-hidden bg-[#181818]">
+      <div className="relative h-dvh w-full overflow-hidden bg-[#181818] lg:bg-[#1f2b33]">
         <BackgroundDecor />
-        <GateSparkles />
-        <DesktopGateDecor ringing={isOpen} />
+        <DesktopGateBackground zooming={zooming} />
+        <div className="lg:hidden">
+          <GateSparkles />
+        </div>
 
         {/*
           Layout, top to bottom: the inscription in the space above the temple (then, on phones,
           the Enter button), the temple
           (the whole gate, as wide as 106% of the screen so only the outermost edges are trimmed,
           but never taller than the room left for it), and on desktop the Enter button on the steps.
+          --reserve is the height kept for everything but the temple. Phones and tablets need more
+          than short phones (whose text is tighter), or the date runs into the Enter button.
         */}
-        <div className="absolute inset-0 z-10 flex flex-col items-center pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] [--reserve:370px] lg:[--reserve:375px]">
+        <div className="absolute inset-0 z-10 flex flex-col items-center pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] [--reserve:455px] short-phone:[--reserve:370px] lg:[--reserve:312px] short-desk:[--reserve:262px]">
           {/* Inscription */}
           <m.div
-            className="order-1 flex min-h-0 flex-1 flex-col items-center justify-center px-6 pt-6 text-center short-phone:pt-1 lg:pt-3"
+            className="relative order-1 flex min-h-0 flex-1 flex-col items-center justify-center px-6 pt-6 text-center short-phone:pt-1 lg:pt-3 short-desk:pt-0"
             initial={false}
             animate={{ opacity: isOpen ? 0 : 1, y: isOpen ? -10 : 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="flex items-end gap-3">
+            {/* Desktop: warm light behind the lettering, glowing out of the darkened meadow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[150%] w-[min(860px,75vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(255,196,110,0.3),rgba(255,170,80,0.12)_55%,transparent)] lg:block"
+            />
+            <div className="relative flex items-end gap-3">
               <Image
                 src="/assets/decorations/trishul-head.webp"
                 alt=""
                 width={276}
                 height={440}
                 loading="eager"
-                className="h-auto w-6 drop-shadow-[0_0_10px_rgba(255,205,130,0.55)] short-phone:w-5 lg:w-7"
+                className="h-auto w-6 drop-shadow-[0_0_10px_rgba(255,205,130,0.55)] short-phone:w-5 short-desk:w-5"
               />
               <Image
                 src="/assets/decorations/om.webp"
@@ -121,7 +136,7 @@ export default function EntryGate() {
                 width={96}
                 height={100}
                 loading="eager"
-                className="h-auto w-11 drop-shadow-[0_0_14px_rgba(255,200,120,0.7)] short-phone:w-9 lg:w-12"
+                className="h-auto w-11 drop-shadow-[0_0_14px_rgba(255,200,120,0.7)] short-phone:w-9 lg:w-10 short-desk:w-8"
               />
               <Image
                 src="/assets/decorations/trishul-head.webp"
@@ -129,17 +144,17 @@ export default function EntryGate() {
                 width={276}
                 height={440}
                 loading="eager"
-                className="h-auto w-6 drop-shadow-[0_0_10px_rgba(255,205,130,0.55)] short-phone:w-5 lg:w-7"
+                className="h-auto w-6 drop-shadow-[0_0_10px_rgba(255,205,130,0.55)] short-phone:w-5 short-desk:w-5"
               />
             </div>
             <p
               lang="mr"
-              className="gold-text mt-3 font-deva text-3xl leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)] short-phone:mt-1 short-phone:text-2xl lg:text-4xl"
+              className="gold-text relative mt-3 font-deva text-3xl leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,0.85)] short-phone:mt-1 short-phone:text-2xl lg:mt-2 lg:text-[2.1rem] lg:[filter:drop-shadow(0_2px_3px_rgba(0,0,0,0.75))_drop-shadow(0_0_14px_rgba(255,190,100,0.45))] short-desk:mt-1 short-desk:text-[1.75rem]"
             >
               || शुभ विवाह ||
             </p>
             {/* Names in gold script; padded so the swashes aren't clipped by the gradient */}
-            <p className="gold-text -mb-1 mt-1 whitespace-nowrap px-3 pb-1 font-script text-[2.75rem] leading-[1.15] short-phone:text-[2.35rem] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] lg:text-[3.4rem]">
+            <p className="gold-text relative -mb-1 mt-1 whitespace-nowrap px-3 pb-1 font-script text-[2.75rem] leading-[1.15] short-phone:text-[2.35rem] drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] lg:mt-0 lg:text-[3.5rem] lg:[filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.8))_drop-shadow(0_0_18px_rgba(255,190,100,0.5))] short-desk:text-[2.9rem]">
               {couple.groom} <span className="text-[0.75em]">&amp;</span> {couple.bride}
             </p>
             <Image
@@ -147,19 +162,23 @@ export default function EntryGate() {
               alt=""
               width={288}
               height={65}
-              className="mt-2 w-40 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] short-phone:mt-1 short-phone:w-32 lg:w-48"
+              className="relative mt-2 w-40 drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] short-phone:mt-1 short-phone:w-32 lg:mt-1 lg:w-44 short-desk:mt-0.5 short-desk:w-36"
             />
-            <p className="mt-2 pl-[0.4em] short-phone:mt-1 font-serif text-[0.8rem] font-semibold uppercase tracking-[0.4em] text-gold-light/90 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] lg:text-sm">
-              A Divine Union
-            </p>
-            <p className="mt-1 font-serif text-lg italic short-phone:text-base text-ivory/85 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] lg:text-xl">
-              {formatDate(weddingDate)}
-            </p>
+            {/* Stacked on phones; one line on desktop, to leave the gate more room */}
+            <div className="relative flex flex-col items-center lg:mt-2 lg:flex-row lg:gap-3.5 short-desk:mt-1">
+              <p className="mt-2 pl-[0.4em] short-phone:mt-1 font-serif text-[0.8rem] font-semibold uppercase tracking-[0.4em] text-gold-light/90 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] lg:mt-0 lg:text-sm short-desk:text-xs">
+                A Divine Union
+              </p>
+              <span aria-hidden="true" className="hidden size-1.5 rotate-45 bg-gold-light/90 shadow-[0_0_6px_rgba(255,200,120,0.8)] lg:block" />
+              <p className="mt-1 font-serif text-lg italic short-phone:text-base text-ivory/85 [text-shadow:0_1px_4px_rgba(0,0,0,0.9)] lg:mt-0 lg:text-xl lg:text-ivory short-desk:text-lg">
+                {formatDate(weddingDate)}
+              </p>
+            </div>
           </m.div>
 
-          {/* The temple */}
+          {/* The temple (phones and tablets) */}
           <div
-            className="relative order-3 shrink-0 lg:order-2"
+            className="relative order-3 shrink-0 lg:hidden"
             style={{
               width: `min(106vw, calc((100dvh - var(--reserve)) * ${STAGE_RATIO.toFixed(4)}))`,
               aspectRatio: `${SW} / ${SH}`,
@@ -169,7 +188,7 @@ export default function EntryGate() {
               className="relative h-full w-full"
               style={{ transformOrigin: "50% 49%" }}
               initial={false}
-              animate={phase === "leaving" && !reduceMotion ? { scale: 3 } : { scale: 1 }}
+              animate={{ scale: zooming ? 3 : 1 }}
               transition={{ duration: 1.4, ease: [0.55, 0, 0.3, 1] }}
             >
               {/* Kedarnath view behind the doors: the same landscape as the hero, so the zoom
@@ -211,7 +230,7 @@ export default function EntryGate() {
                   animate={{ rotateY: phase === "closed" ? 0 : 84 }}
                   transition={{ duration: 2.2, ease: DOOR_EASE }}
                   onAnimationComplete={() => {
-                    if (phase === "opening") setPhase("leaving");
+                    if (isOpen) doorsOpened();
                   }}
                 >
                   <Image
@@ -282,6 +301,9 @@ export default function EntryGate() {
             </m.div>
           </div>
 
+          {/* The marble gate (desktop) */}
+          <DesktopGateStage isOpen={isOpen} zooming={zooming} onDoorsOpen={doorsOpened} />
+
           {/* Call to action: phones, centred between the inscription and the gate; desktop, on the steps */}
           <m.div
             className="relative z-20 order-2 mb-6 short-phone:mb-4 flex flex-col items-center text-center lg:order-3 lg:mb-0 lg:-mt-20"
@@ -337,8 +359,9 @@ export default function EntryGate() {
                 <LotusIcon className="h-4 w-4 text-gold-light" />
               </span>
             </button>
-            <p className="mt-2.5 pl-[0.3em] short-phone:hidden font-serif text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-ivory/65 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)]">
-              Tap to open the doors
+            <p className="mt-2.5 pl-[0.3em] short-phone:hidden font-serif text-[0.7rem] font-semibold uppercase tracking-[0.3em] text-ivory/65 [text-shadow:0_1px_3px_rgba(0,0,0,0.9)] lg:text-ivory-light lg:[text-shadow:0_1px_3px_rgba(20,40,10,0.95),0_0_10px_rgba(20,40,10,0.7)]">
+              <span className="lg:hidden">Tap</span>
+              <span className="hidden lg:inline">Click</span> to open the doors
             </p>
           </m.div>
         </div>
@@ -367,31 +390,28 @@ function LampNiche({ side, src }: { side: "left" | "right"; src: string }) {
 }
 
 /*
- * Dark textured wall with gold lotus vines in the corners and an embossed arch at the top centre.
- * Art direction: a portrait version for phones and tablets, the wide one for desktop. Each
- * device downloads only its own (originals in design/asset-sheets/gate-background-*.png).
+ * Phones and tablets: dark textured wall with gold lotus vines in the corners and an embossed
+ * arch at the top centre (original in design/asset-sheets/gate-background-mobile-*.png).
+ * Desktop shows the meadow of DesktopGateBackground instead; there the <picture> picks a
+ * 1×1 empty GIF, so desktop never downloads this wall.
  */
-const BG_COMMON = { alt: "", sizes: "100vw" } as const;
-const BG_DESKTOP = getImageProps({
-  ...BG_COMMON,
-  src: "/assets/entrance/gate-background.webp",
-  width: 1672,
-  height: 941,
-}).props.srcSet;
+const EMPTY_GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const { srcSet: BG_MOBILE, ...bgImgProps } = getImageProps({
-  ...BG_COMMON,
+  alt: "",
+  sizes: "100vw",
   src: "/assets/entrance/gate-background-mobile.webp",
   width: 940,
   height: 1672,
-  preload: true,
+  fetchPriority: "high",
+  loading: "eager",
 }).props;
 
 function BackgroundDecor() {
   return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true">
       {/* Anchored to the top, so the arch's peak stays in view above the inscription */}
       <picture>
-        <source media="(min-width: 1024px)" srcSet={BG_DESKTOP} />
+        <source media="(min-width: 1024px)" srcSet={EMPTY_GIF} />
         <source srcSet={BG_MOBILE} />
         <img {...bgImgProps} srcSet={BG_MOBILE} alt="" className="absolute inset-0 h-full w-full object-cover object-top" />
       </picture>
