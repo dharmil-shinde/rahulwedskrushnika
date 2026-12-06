@@ -279,6 +279,15 @@
   color: transparent;
 }
 
+/* Gold lettering that stays readable over bright sky and snow, with no box behind it: tight
+   drop-shadows trace a thin dark-maroon outline around each letter, and a wider one adds a soft
+   halo. (Filters, not text-shadow: with gradient-clipped text, text-shadow paints over the gold.
+   Not named text-*: that prefix belongs to Tailwind's text colour and size utilities.) */
+@utility ink-outline {
+  filter: drop-shadow(0 0 0.6px rgba(58, 18, 10, 0.95)) drop-shadow(0 0 0.6px rgba(58, 18, 10, 0.95))
+    drop-shadow(0 0 1.2px rgba(58, 18, 10, 0.8)) drop-shadow(0 2px 5px rgba(20, 8, 4, 0.55));
+}
+
 /* =====================================================================================
  * Sacred Touch intro (src/components/SacredTouchIntro/SacredTouchIntro.tsx). Times are seconds after start
  * (<html data-intro-play>): scene 0–1.5, hands 1.5–5.25, touch 5.25, light 5.95–6.8.

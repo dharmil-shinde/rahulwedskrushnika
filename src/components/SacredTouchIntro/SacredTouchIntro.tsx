@@ -147,13 +147,13 @@ export default function SacredTouchIntro() {
           <Image src="/assets/sacred-touch/clouds.webp" alt="" width={413} height={90} className="st-cloud st-cloud-3 absolute h-auto max-w-none" />
         </div>
 
-        {/* The names */}
+        {/* The names, outlined in dark maroon so the gold reads over bright sky and snow; no box behind them */}
         <div className="st-title pointer-events-none absolute inset-x-0 flex flex-col items-center px-4 text-center">
-          <p lang="mr" className="gold-text font-deva text-[1.65rem] leading-tight drop-shadow-[0_2px_3px_rgba(0,0,0,0.6)] sm:text-[2rem] lg:text-[2.5rem]">
+          <p lang="mr" className="gold-text font-deva text-[1.65rem] leading-tight ink-outline sm:text-[2rem] lg:text-[2.5rem]">
             ॥ शुभ विवाह ॥
           </p>
           {/* Padded so the script swashes aren't clipped by the gradient */}
-          <p className="gold-text -mb-1 whitespace-nowrap px-4 pb-2 font-script text-[2.9rem] leading-[1.15] drop-shadow-[0_3px_5px_rgba(0,0,0,0.65)] sm:text-[3.8rem] lg:text-[4.6rem]">
+          <p className="gold-text -mb-1 whitespace-nowrap px-4 pb-2 font-script text-[2.9rem] leading-[1.15] ink-outline sm:text-[3.8rem] lg:text-[4.6rem]">
             {couple.groom} <span className="text-[0.75em]">&amp;</span> {couple.bride}
           </p>
           <Image
