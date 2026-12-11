@@ -3,17 +3,27 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { Photo } from "@/types/wedding";
+import { RevealGroup, RevealItem } from "@/components/Reveal";
 import Lightbox from "./Lightbox";
 
-/** Two-column photo grid; tapping a photo opens the full-screen lightbox. */
+/**
+ * Photo grid (2 / 3 / 4 per row); tapping a photo opens the full-screen lightbox.
+ * Rows wrap and centre, so a short last row (or fewer photos than columns) sits in the middle
+ * instead of leaving empty columns on one side. The photos rise into view one after another when
+ * the grid is scrolled to (and again when the gallery switches to another event).
+ */
 export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <>
-      <ul className="columns-2 gap-3 md:columns-3 lg:columns-4 [&>li]:mb-3">
+      <RevealGroup as="ul" stagger={0.09} className="flex flex-wrap items-start justify-center gap-3">
         {photos.map((photo, i) => (
-          <li key={photo.src} className="break-inside-avoid">
+          <RevealItem
+            as="li"
+            key={photo.src}
+            className="w-[calc((100%-0.75rem)/2)] md:w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-2.25rem)/4)]"
+          >
             <button
               type="button"
               onClick={() => setOpenIndex(i)}
@@ -29,9 +39,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 className="h-auto w-full transition-transform duration-500 hover:scale-[1.03]"
               />
             </button>
-          </li>
+          </RevealItem>
         ))}
-      </ul>
+      </RevealGroup>
       {openIndex !== null && (
         <Lightbox photos={photos} index={openIndex} onIndexChange={setOpenIndex} onClose={() => setOpenIndex(null)} />
       )}

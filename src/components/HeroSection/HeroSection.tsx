@@ -2,6 +2,7 @@ import Image from "next/image";
 import { tagline, weddingDate } from "@/data/wedding";
 import DatePill from "@/components/DatePill";
 import HeroNames from "./HeroNames";
+import HeroDivider from "./HeroDivider";
 import HeroCouple from "./HeroCouple";
 import InvocationCycle from "./InvocationCycle";
 import Countdown from "@/components/Countdown/Countdown";
@@ -43,13 +44,7 @@ export default function HeroSection() {
         </HeroTitleLine>
         <HeroNames />
         <HeroTitleLine>
-          <Image
-            src="/assets/decorations/ornamental-divider.webp"
-            alt=""
-            width={288}
-            height={65}
-            className="mx-auto mt-2 w-56"
-          />
+          <HeroDivider className="mx-auto mt-2 h-auto w-64 lg:w-72" />
         </HeroTitleLine>
         <HeroTitleLine className="mt-3 flex justify-center">
           <DatePill date={weddingDate} />

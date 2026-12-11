@@ -4,7 +4,7 @@ import { milestones, storyEmblem, storyIntro, storyPortrait } from "@/data/story
 import { getEvent } from "@/data/events";
 import { formatDate } from "@/lib/dates";
 import SectionHeading from "@/components/SectionHeading";
-import Reveal from "@/components/Reveal";
+import Reveal, { RevealLine } from "@/components/Reveal";
 import { LotusIcon } from "@/components/icons";
 
 /**
@@ -34,7 +34,8 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
       <div className={`relative px-2 ${contentClassName}`}>
       <div className="lg:grid lg:grid-cols-2 lg:items-center lg:gap-14">
       <div>
-      <Reveal className="relative mx-auto w-[62%] max-w-[300px]">
+      {/* The emblem blooms open */}
+      <Reveal variant="bloom" duration={1.3} className="relative mx-auto w-[62%] max-w-[300px]">
         <div
           aria-hidden="true"
           className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(214,168,95,0.35),transparent_70%)] blur-md"
@@ -48,18 +49,18 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
           className="relative h-auto w-full drop-shadow-[0_10px_16px_rgba(48,37,31,0.25)]"
         />
       </Reveal>
-      <Reveal className="mt-4">
+      <div className="mt-4">
         <SectionHeading title="Our Story" subtitle="Written in the stars, blessed by the divine" />
-        <div className="mx-auto mt-5 max-w-md space-y-3 text-center text-lg leading-relaxed text-temple/85">
+        <Reveal delay={0.45} className="mx-auto mt-5 max-w-md space-y-3 text-center text-lg leading-relaxed text-temple/85">
           {storyIntro.map((p) => (
             <p key={p}>{p}</p>
           ))}
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
       </div>
 
-      {/* Sketch portrait, framed like a keepsake photo */}
-      <Reveal className="mx-auto mt-9 w-[88%] max-w-[420px] lg:mt-0">
+      {/* Sketch portrait, framed like a keepsake photo, laid down onto the page */}
+      <Reveal variant="settle" duration={1.3} delay={0.15} className="mx-auto mt-9 w-[88%] max-w-[420px] lg:mt-0">
         <figure className="-rotate-[1.5deg] rounded-[18px] border border-gold/60 bg-white p-2.5 pb-3 shadow-[0_18px_36px_-18px_rgba(48,37,31,0.55)]">
           <Image
             src={storyPortrait.src}
@@ -74,8 +75,8 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
       </Reveal>
       </div>
 
-      {/* Floral centrepiece leading into the timeline */}
-      <Reveal className="mx-auto mt-12 w-[80%] max-w-[440px] lg:mt-16">
+      {/* Floral centrepiece leading into the timeline; it opens out from the centre */}
+      <Reveal variant="unfold" duration={1.3} className="mx-auto mt-12 w-[80%] max-w-[440px] lg:mt-16">
         <Image
           src="/assets/decorations/floral-garland-centre.webp"
           alt=""
@@ -87,16 +88,14 @@ export default function OurStory({ contentClassName = "" }: { contentClassName?:
       </Reveal>
 
       <ol className="relative mx-auto mt-8 max-w-md lg:mt-10 lg:max-w-2xl">
-        <span
-          className="absolute bottom-6 left-[22px] top-6 w-px bg-gradient-to-b from-gold/0 via-gold to-gold/0"
-          aria-hidden="true"
-        />
+        {/* The gold rule draws itself down the timeline */}
+        <RevealLine className="absolute bottom-6 left-[22px] top-6 w-px bg-gradient-to-b from-gold/0 via-gold to-gold/0" />
         {milestones.map((ms, i) => {
           const event = ms.eventSlug ? getEvent(ms.eventSlug) : undefined;
           return (
             <li key={ms.title} className="pb-8 last:pb-0">
               {/* `relative` on the animated wrapper keeps the icon anchored to it during and after the fade-in */}
-              <Reveal delay={i * 0.08} className="relative pl-16">
+              <Reveal variant="left" delay={0.1 + i * 0.06} className="relative pl-16">
                 <span className="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full border border-gold/60 bg-ivory-light text-gold-dark shadow-sm">
                   <LotusIcon className="h-6 w-6" />
                 </span>

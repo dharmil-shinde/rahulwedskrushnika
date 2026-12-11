@@ -5,7 +5,6 @@ import { events } from "@/data/events";
 import { gallery } from "@/data/gallery";
 import SectionHeading from "@/components/SectionHeading";
 import EmptyState from "@/components/EmptyState";
-import Reveal from "@/components/Reveal";
 import PhotoGrid from "./PhotoGrid";
 
 export default function GallerySection() {
@@ -15,9 +14,7 @@ export default function GallerySection() {
 
   return (
     <section id="gallery" aria-label="Photo Gallery" className="px-2 py-12">
-      <Reveal>
-        <SectionHeading title="Photo Gallery" subtitle="Moments we will cherish forever" />
-      </Reveal>
+      <SectionHeading title="Photo Gallery" subtitle="Moments we will cherish forever" />
 
       <div
         role="tablist"

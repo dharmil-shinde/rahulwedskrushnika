@@ -51,9 +51,7 @@ export default function VenueSection() {
 
   return (
     <section id="venue" aria-label="Venue" className="px-2 pb-14 pt-12">
-      <Reveal>
-        <SectionHeading title="Venue" subtitle="We would be honoured by your presence" />
-      </Reveal>
+      <SectionHeading title="Venue" subtitle="We would be honoured by your presence" />
 
       <div className="mt-12 flex flex-col gap-14 lg:grid lg:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
         {venues.length === 0 && (
@@ -62,9 +60,11 @@ export default function VenueSection() {
           </Reveal>
         )}
 
-        {venues.map((venue) => (
+        {venues.map((venue, i) => (
           <Reveal
             key={venue.location?.name ?? venue.events[0].slug}
+            // Side-by-side cards on desktop arrive a beat apart
+            delay={venue.featured ? 0 : (i % 2) * 0.14}
             className={
               venue.featured
                 ? "lg:col-span-2"

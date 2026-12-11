@@ -199,15 +199,13 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       {/* Invitation cards with download (one per family when each printed their own) */}
       {invitations.length > 0 && (
         <section aria-label={`${event.title} invitation`} className="px-4 pt-12">
-          <Reveal>
-            <SectionHeading
-              title={invitations.length > 1 ? "Invitations" : "Invitation"}
-              subtitle="With love, from our families"
-            />
-          </Reveal>
+          <SectionHeading
+            title={invitations.length > 1 ? "Invitations" : "Invitation"}
+            subtitle="With love, from our families"
+          />
           <div className={`mt-5 grid gap-10 ${invitations.length > 1 ? "lg:grid-cols-2 lg:gap-6" : ""}`}>
             {invitations.map((inv, i) => (
-              <Reveal key={inv.image.src} delay={i * 0.08}>
+              <Reveal key={inv.image.src} delay={(i % 2) * 0.14}>
                 {invitations.length > 1 && inv.label && (
                   <p className="mb-3 flex items-center justify-center gap-2 font-serif text-lg font-semibold uppercase tracking-[0.18em] text-gold-dark">
                     <span
@@ -247,9 +245,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
 
       {/* Photos */}
       <section aria-label={`${event.title} photos`} className="px-4 pt-12">
-        <Reveal>
-          <SectionHeading title="Photos" />
-        </Reveal>
+        <SectionHeading title="Photos" />
         <div className="mt-5">
           {photos.length > 0 ? (
             <PhotoGrid photos={photos} />

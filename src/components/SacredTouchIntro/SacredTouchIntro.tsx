@@ -2,11 +2,21 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { couple } from "@/data/wedding";
-import { INTRO_PLAY_ATTR } from "./startScript";
+import { couple, weddingDate } from "@/data/wedding";
+import { formatDate } from "@/lib/dates";
+import { INTRO_ENTER_EVENT } from "@/lib/music";
+
+/** <html> attribute that starts the CSS timeline in globals.css ("Sacred Touch intro"). */
+const INTRO_PLAY_ATTR = "data-intro-play";
 
 /*
  * The Sacred Touch: the opening of the site, played on every page load.
+ *
+ * It opens on the Enter screen: the meadow at dusk, the names in glowing gold and an Enter button.
+ * The button waits (dimmed) until React has hydrated and the meadow and both hands are
+ * decoded (at most 2.5s), so the animation can run smoothly the moment it is pressed. Pressing it
+ * starts the song (INTRO_ENTER_EVENT, inside the click, which browsers accept as permission to
+ * play), lifts the dusk away and starts the timeline:
  *
  *   0.0–1.5s  The Himalayan meadow fades in: slow parallax, drifting clouds, petals, the names.
  *   1.5–5.25s Shiva's open palm glides in from the lower left, Parvati's hand from the upper right.
@@ -15,9 +25,9 @@ import { INTRO_PLAY_ATTR } from "./startScript";
  *   5.95–6.8s The light swells to fill the screen, then fades away over the homepage.
  *
  * All motion is CSS keyframes on transform and opacity (globals.css, "Sacred Touch intro"), started
- * by one attribute, <html data-intro-play>, once the essential images are decoded. The inline
- * script from startScript.ts sets it before hydration; the effect below is the backup. React does
- * not re-render while it plays (only when it starts to leave, and when it is removed).
+ * by one attribute, <html data-intro-play>, which the Enter button sets. React does not re-render
+ * while it plays (only when the Enter screen is removed, when it starts to leave, and when it is
+ * removed).
  * Reduced motion gets a still composition that fades in and out.
  * Artwork: design/asset-sheets/sacred-touch/ (hands from devotional-hands.png, decorations from
  * asset sheet 1).
@@ -30,13 +40,21 @@ const rand = (i: number, s: number) => {
 };
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
-const PETALS = Array.from({ length: 18 }, (_, i) => ({
+/*
+ * Petals, spaced out so they never bunch up: one per evenly spaced column across the screen (with
+ * a little jitter), starting in an interleaved order (each next petal is 7 columns away from the
+ * last), falling at similar speeds and drifting by similar amounts, so neighbours keep their gaps
+ * instead of catching up with or crossing each other.
+ */
+const PETAL_COUNT = 16;
+const PETAL_COL = 100 / PETAL_COUNT;
+const PETALS = Array.from({ length: PETAL_COUNT }, (_, i) => ({
   img: (i % 6) + 1,
-  left: r2(4 + rand(i, 1) * 96),
-  size: r2(14 + rand(i, 2) * 16),
-  delay: r2(0.1 + rand(i, 3) * 3.2),
-  dur: r2(5 + rand(i, 4) * 3),
-  dx: r2(-18 - rand(i, 5) * 22),
+  left: r2(PETAL_COL * (i + 0.5) + (rand(i, 1) - 0.5) * PETAL_COL * 0.5),
+  size: r2(14 + rand(i, 2) * 14),
+  delay: r2(0.1 + ((i * 7) % PETAL_COUNT) * (3.4 / PETAL_COUNT) + rand(i, 3) * 0.12),
+  dur: r2(6.2 + rand(i, 4) * 1.2),
+  dx: r2(-20 - rand(i, 5) * 8),
   rot: r2((rand(i, 6) - 0.5) * 900),
 }));
 
@@ -46,6 +64,15 @@ const BURST = Array.from({ length: 30 }, (_, i) => ({
   d: r2(14 + rand(i, 8) * 30),
   size: r2(2 + rand(i, 9) * 4),
   delay: r2(rand(i, 10) * 0.25),
+}));
+
+/** Golden motes rising slowly through the Enter screen. */
+const ENTRY_MOTES = Array.from({ length: 16 }, (_, i) => ({
+  left: r2(6 + rand(i, 21) * 88),
+  size: r2(2 + rand(i, 22) * 3),
+  delay: r2(rand(i, 23) * 8),
+  dur: r2(8 + rand(i, 24) * 6),
+  dx: r2((rand(i, 25) - 0.5) * 10),
 }));
 
 /** Golden motes drifting up around the hands as they approach. */
@@ -58,6 +85,10 @@ const MOTES = Array.from({ length: 22 }, (_, i) => ({
 }));
 
 export default function SacredTouchIntro() {
+  // Enter screen: waiting for the images, ready for the click, lifting away, removed.
+  const [ready, setReady] = useState(false);
+  const [entering, setEntering] = useState(false);
+  const [entryGone, setEntryGone] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [done, setDone] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -68,13 +99,12 @@ export default function SacredTouchIntro() {
     if (!root) return;
     const html = document.documentElement;
     let cancelled = false;
-    // Backup for the inline start script: start once the meadow and both hands can paint, never
-    // waiting more than 2.5s.
+    // Enable the Enter button once the meadow and both hands can paint, never waiting more than 2.5s.
     const essential = Array.from(root.querySelectorAll<HTMLImageElement>("img[data-essential]"));
     const decoded = Promise.all(essential.map((img) => img.decode().catch(() => undefined)));
     const timeout = new Promise((resolve) => setTimeout(resolve, 2500));
     Promise.race([decoded, timeout]).then(() => {
-      if (!cancelled) html.setAttribute(INTRO_PLAY_ATTR, "");
+      if (!cancelled) setReady(true);
     });
     // Safety net: if the final light never animates (very old browser) or its end event was
     // missed (e.g. it ended before hydration), still let the visitor in. While the intro is
@@ -94,7 +124,24 @@ export default function SacredTouchIntro() {
     };
   }, []);
 
+  // Once Enter is pressed, the Enter screen fades out (1.1s) and is removed on its transitionend.
+  // Backup: remove it anyway shortly after, so it can never stay over the hands (e.g. if the
+  // transition does not run or its end event is missed).
+  useEffect(() => {
+    if (!entering) return;
+    const t = setTimeout(() => setEntryGone(true), 1400);
+    return () => clearTimeout(t);
+  }, [entering]);
+
   if (done) return null;
+
+  function enter() {
+    if (!ready || entering) return;
+    // Music first, while still inside the visitor's click.
+    window.dispatchEvent(new Event(INTRO_ENTER_EVENT));
+    setEntering(true);
+    document.documentElement.setAttribute(INTRO_PLAY_ATTR, "");
+  }
 
   function finish() {
     const root = rootRef.current;
@@ -112,8 +159,6 @@ export default function SacredTouchIntro() {
       ref={rootRef}
       data-sacred-intro
       data-leave={leaving || undefined}
-      role="img"
-      aria-label={`Shubh Vivah — ${couple.groom} & ${couple.bride}. The hands of Shiva and Parvati meet in golden light.`}
       className="st-root fixed inset-0 z-[100] overflow-hidden bg-[#6fb6ee]"
       onAnimationEnd={(e) => {
         if (e.animationName === "st-white-in") finish();
@@ -124,7 +169,11 @@ export default function SacredTouchIntro() {
         setDone(true);
       }}
     >
-      <div className="st-scene absolute inset-0">
+      <div
+        className="st-scene absolute inset-0"
+        role="img"
+        aria-label={`Shubh Vivah — ${couple.groom} & ${couple.bride}. The hands of Shiva and Parvati meet in golden light.`}
+      >
         {/* The Himalayan meadow, with a slow parallax drift */}
         <div className="st-bg absolute -inset-[4%]">
           <Image
@@ -274,6 +323,103 @@ export default function SacredTouchIntro() {
           ))}
         </div>
       </div>
+
+      {/* The Enter screen: the meadow at dusk, the names, and the button that starts the music and the intro */}
+      {!entryGone && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="st-entry-names"
+          data-open={entering || undefined}
+          className="st-entry absolute inset-0 z-10 overflow-hidden"
+          // The fade itself lives here, not only in globals.css, so the screen lifts even before
+          // (or without) the stylesheet's newest rules.
+          style={{ transition: "opacity 1.1s ease-in-out", opacity: entering ? 0 : 1, pointerEvents: entering ? "none" : undefined }}
+          onTransitionEnd={(e) => {
+            if (e.target === e.currentTarget && entering) setEntryGone(true);
+          }}
+        >
+          {/* Same meadow and framing as the first frame of the intro, so the dusk lifts straight into it */}
+          <div className="st-entry-bg absolute -inset-[4%]">
+            <Image
+              src="/assets/sacred-touch/himalaya.webp"
+              alt=""
+              fill
+              sizes="108vw"
+              className="object-cover object-[52%_62%]"
+            />
+          </div>
+          <div className="st-entry-veil absolute inset-0" />
+          <div className="pointer-events-none absolute inset-0">
+            {ENTRY_MOTES.map((m, i) => (
+              <span
+                key={i}
+                className="st-entry-mote absolute bottom-0 rounded-full"
+                style={
+                  {
+                    left: `${m.left}%`,
+                    width: m.size,
+                    height: m.size,
+                    "--dx": `${m.dx}vw`,
+                    animationDelay: `${m.delay}s`,
+                    animationDuration: `${m.dur}s`,
+                  } as React.CSSProperties
+                }
+              />
+            ))}
+          </div>
+
+          <div className="st-entry-content relative flex h-full flex-col items-center justify-center px-6 pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] text-center">
+            <div className="st-entry-item st-entry-crest relative [--i:0] [@media(max-height:520px)]:hidden">
+              <Image
+                src="/assets/decorations/trishul-head.webp"
+                alt=""
+                width={276}
+                height={440}
+                className="relative w-12 sm:w-14 lg:w-16"
+              />
+            </div>
+            <p lang="mr" className="st-entry-item st-entry-glow gold-text mb-3 mt-4 font-deva text-[1.45rem] leading-tight [--i:1] sm:mb-4 sm:text-[1.75rem] lg:mb-5 lg:text-[2.1rem] [@media(max-height:520px)]:mb-1 [@media(max-height:520px)]:mt-0">
+              ॥ शुभ विवाह ॥
+            </p>
+            <p
+              id="st-entry-names"
+              className="st-entry-item st-entry-glow gold-text -mb-1 whitespace-nowrap px-4 pb-2 font-script text-[2.9rem] font-normal leading-[1.2] [--i:2] sm:text-[3.8rem] lg:text-[4.8rem]"
+            >
+              {couple.groom} <span className="text-[0.75em]">&amp;</span> {couple.bride}
+            </p>
+            <Image
+              src="/assets/decorations/ornamental-divider.webp"
+              alt=""
+              width={288}
+              height={65}
+              className="st-entry-item w-40 [--i:3] lg:w-52"
+            />
+            <p className="st-entry-item mt-3 font-serif text-[0.95rem] uppercase tracking-[0.32em] text-gold-light/90 [--i:3] lg:text-[1.05rem]">
+              {formatDate(weddingDate)}
+            </p>
+
+            <div className="st-entry-item mt-10 [--i:4] lg:mt-12 [@media(max-height:520px)]:mt-5">
+              <div className="relative inline-flex">
+                {ready && <span aria-hidden className="st-enter-halo pointer-events-none absolute -inset-2 rounded-full" />}
+                <button
+                  type="button"
+                  onClick={enter}
+                  aria-disabled={!ready}
+                  data-ready={ready || undefined}
+                  className="st-enter-btn relative inline-flex items-center gap-3 rounded-full px-10 py-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light lg:px-12 lg:py-[1.1rem]"
+                >
+                  <span aria-hidden className="text-gold-light/90">✦</span>
+                  <span className="gold-text -mr-[0.4em] font-serif text-[1.15rem] font-semibold uppercase tracking-[0.4em] lg:text-[1.25rem]">
+                    Enter
+                  </span>
+                  <span aria-hidden className="text-gold-light/90">✦</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* The light swells from the touch point and fills the screen */}
       <div className="st-bloom pointer-events-none absolute" />

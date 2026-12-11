@@ -2,20 +2,22 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MusicIcon, MusicOffIcon } from "@/components/icons";
-import { VIDEO_PLAY_EVENT } from "@/lib/music";
+import { INTRO_ENTER_EVENT, VIDEO_PLAY_EVENT } from "@/lib/music";
 
 /*
- * Background music: "Jashn-E-Bahaaraa" on flute, looping softly from the moment the visitor arrives.
+ * Background music: "Parvati Boli Shankar Se" (first 1:30, HE-AAC 64 kbps, 0.73 MB), looping softly from the
+ * moment the visitor arrives.
  *
- * Browsers do not let a page start sound on its own on a first visit, so it starts on the
- * visitor's first tap, click or key press anywhere (including during the Sacred Touch intro), or
- * straight away where the browser allows it. A floating button turns it off and on.
+ * Browsers do not let a page start sound on its own on a first visit, so it starts when the visitor
+ * presses Enter on the Sacred Touch intro (INTRO_ENTER_EVENT). As a fallback, any first tap, click
+ * or key press anywhere starts it too, or it starts straight away where the browser allows it. The
+ * song preloads while the Enter screen is showing, so it starts on the click without a wait. A floating button turns it off and on.
  * While any video plays, the music pauses; it resumes when the video is paused or ends (for
  * YouTube embeds, whose playback the site cannot see, it stays paused until the button is used).
  * It also pauses while the tab is in the background.
  */
 
-const SRC = "/assets/audio/jashn-e-bahaaraa-flute.m4a";
+const SRC = "/assets/audio/parvati-boli-shankar-se.m4a";
 const VOLUME = 0.45;
 const FADE_MS = 1600;
 
@@ -94,6 +96,8 @@ export default function BackgroundMusic() {
     document.addEventListener("pause", onMediaStop, true);
     document.addEventListener("ended", onMediaStop, true);
     window.addEventListener(VIDEO_PLAY_EVENT, onEmbedPlay);
+    // The intro's Enter button: start now, inside the visitor's click.
+    window.addEventListener(INTRO_ENTER_EVENT, tryPlay);
 
     const onVisibility = () => (document.hidden ? hold() : tryPlay());
     document.addEventListener("visibilitychange", onVisibility);
@@ -114,6 +118,7 @@ export default function BackgroundMusic() {
       document.removeEventListener("pause", onMediaStop, true);
       document.removeEventListener("ended", onMediaStop, true);
       window.removeEventListener(VIDEO_PLAY_EVENT, onEmbedPlay);
+      window.removeEventListener(INTRO_ENTER_EVENT, tryPlay);
       document.removeEventListener("visibilitychange", onVisibility);
       audio.removeEventListener("playing", onPlaying);
       audio.removeEventListener("pause", onPaused);
@@ -136,7 +141,7 @@ export default function BackgroundMusic() {
 
   return (
     <>
-      <audio ref={audioRef} src={SRC} loop preload="none" />
+      <audio ref={audioRef} src={SRC} loop preload="auto" />
       <button
         type="button"
         data-music-toggle

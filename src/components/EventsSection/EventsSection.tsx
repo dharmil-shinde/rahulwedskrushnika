@@ -7,7 +7,7 @@ import Reveal from "@/components/Reveal";
 export default function EventsSection() {
   return (
     <section id="events" aria-labelledby="events-title" className="px-2 pt-12">
-      <Reveal>
+      <Reveal duration={1.1}>
         <OrnateFrame className="px-3 pb-10 pt-8">
           {/* Shri Kedarnath temple in the Himalayas (watercolour; paper made transparent) */}
           <Image
@@ -31,9 +31,12 @@ export default function EventsSection() {
             Our Wedding Journey
           </h2>
           <ul className="mt-6 lg:mt-10 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:px-4">
-            {events.map((event) => (
+            {/* Each stop rises in as it is reached; on desktop, the two of a row arrive a beat apart */}
+            {events.map((event, i) => (
               <li key={event.slug}>
-                <EventCard event={event} />
+                <Reveal delay={0.1 + (i % 2) * 0.14}>
+                  <EventCard event={event} />
+                </Reveal>
               </li>
             ))}
           </ul>

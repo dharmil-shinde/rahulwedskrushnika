@@ -4,7 +4,6 @@ import "./globals.css";
 import Providers from "@/components/Providers";
 import SacredTouchIntro from "@/components/SacredTouchIntro/SacredTouchIntro";
 import BackgroundMusic from "@/components/BackgroundMusic/BackgroundMusic";
-import { introStartScript } from "@/components/SacredTouchIntro/startScript";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import MobileNavigation from "@/components/MobileNavigation/MobileNavigation";
@@ -59,8 +58,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <MobileNavigation />
           <BackgroundMusic />
           <SacredTouchIntro />
-          {/* Starts the intro as soon as its images are ready, before hydration */}
-          <script dangerouslySetInnerHTML={{ __html: introStartScript }} />
         </Providers>
       </body>
     </html>
